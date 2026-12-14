@@ -19,7 +19,7 @@
 **怎么测试**。在项目根目录执行。`test_order` 自带 A 的车次替身，可以独立运行。
 
 ```sh
-cmake -S . -B build
+cmake -S . -B build -DBUILD_TESTING=ON -DHSR_BUILD_MEMBER_TESTS=ON
 cmake --build build --target test_order --config Debug
 ctest --test-dir build -C Debug -R '^test_order$' --output-on-failure
 ```

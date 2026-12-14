@@ -1,4 +1,4 @@
-# C11 正式程序、独立成员测试和框架冒烟测试。
+# C11 正式程序、全组冒烟测试和可选的成员测试。
 # Created on 2026-12-15
 # @author: https://github.com/meizhaole
 cmake_minimum_required(VERSION 3.21)
@@ -26,7 +26,20 @@ add_executable(high_speed_rail
 configure_hsr_target(high_speed_rail)
 
 include(CTest)
+option(HSR_BUILD_MEMBER_TESTS "Build the three member test executables" OFF)
+
 if(BUILD_TESTING)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/test-work/smoke/data")
+    configure_file(data/trains.txt test-work/smoke/data/trains.txt COPYONLY)
+    add_test(NAME smoke COMMAND "${CMAKE_COMMAND}"
+        "-DHSR_PROGRAM=$<TARGET_FILE:high_speed_rail>"
+        "-DHSR_SMOKE_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-work/smoke"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke.cmake"
+    )
+    set_tests_properties(smoke PROPERTIES TIMEOUT 10)
+endif()
+
+if(BUILD_TESTING AND HSR_BUILD_MEMBER_TESTS)
     add_executable(test_train tests/test_train.c src/train/train.c)
     add_executable(test_order tests/test_order.c src/order/order.c tests/mocks/mock_train.c)
     add_executable(test_waitlist
@@ -42,13 +55,4 @@ if(BUILD_TESTING)
         configure_file(data/trains.txt "${test_dir}/data/trains.txt" COPYONLY)
         add_test(NAME ${test_target} COMMAND ${test_target} WORKING_DIRECTORY "${test_dir}")
     endforeach()
-
-    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/test-work/smoke/data")
-    configure_file(data/trains.txt test-work/smoke/data/trains.txt COPYONLY)
-    add_test(NAME scaffold_smoke COMMAND "${CMAKE_COMMAND}"
-        "-DHSR_PROGRAM=$<TARGET_FILE:high_speed_rail>"
-        "-DHSR_SMOKE_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-work/smoke"
-        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke.cmake"
-    )
-    set_tests_properties(scaffold_smoke PROPERTIES TIMEOUT 10)
 endif()

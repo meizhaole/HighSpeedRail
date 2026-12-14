@@ -40,7 +40,7 @@ HighSpeedRail/
 ```bash
 cmake -S . -B build
 cmake --build build --parallel
-ctest --test-dir build --output-on-failure
+ctest --test-dir build -R '^smoke$' --output-on-failure
 ./build/high_speed_rail
 ```
 
@@ -49,12 +49,16 @@ ctest --test-dir build --output-on-failure
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022"
 cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
+ctest --test-dir build -C Debug -R '^smoke$' --output-on-failure
 chcp 65001
 .\build\Debug\high_speed_rail.exe
 ```
 
-首次执行会在 `data/` 创建 `orders.txt` 和 `waitlist.txt`，再次启动会沿用已有文件。运行数据与事务临时文件已加入 Git 忽略规则。三个独立测试分别在 `build/test-work/` 的子目录运行，可以只构建对应目标。
+首次手动运行会在 `data/` 创建 `orders.txt` 和 `waitlist.txt`，再次启动会沿用已有文件。运行数据与事务临时文件已加入 Git 忽略规则。
+
+**全组共用的冒烟测试。** 默认配置只注册一项 `smoke`。每次合并后运行上面的 CTest 命令，使用 `tests/smoke.cmake` 检查正式程序能启动、读取菜单输入、正常退出，以及运行文件能初始化和恢复。测试数据写在 `build/test-work/smoke/`。业务接通后，由 C 在联调时把“业务功能未实现”的检查替换成一条真实查询及其预期车次。
+
+**成员提交前自测。** 在配置命令后加 `-DBUILD_TESTING=ON -DHSR_BUILD_MEMBER_TESTS=ON`，再按各自开发文档构建并运行对应目标。三个独立测试各用自己的工作目录。只想构建程序时，可以在配置命令后加 `-DBUILD_TESTING=OFF`。
 
 | CMake / CTest 目标 | 实现 | 模拟依赖 |
 | --- | --- | --- |
@@ -62,7 +66,7 @@ chcp 65001
 | `test_train` | A | 无 |
 | `test_order` | B | 模拟 A |
 | `test_waitlist` | C 的候补和菜单 | 模拟 A、B |
-| `scaffold_smoke`（CTest） | 正式程序，多次启动 | 无 |
+| `smoke`（CTest，共用） | 正式程序，多次启动 | 无 |
 
 ## 分工
 

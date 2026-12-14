@@ -19,7 +19,7 @@
 **怎么测试**。在项目根目录执行。`test_train` 只链接车次模块，使用 `data/trains.txt` 的副本，可以独立运行。
 
 ```sh
-cmake -S . -B build
+cmake -S . -B build -DBUILD_TESTING=ON -DHSR_BUILD_MEMBER_TESTS=ON
 cmake --build build --target test_train --config Debug
 ctest --test-dir build -C Debug -R '^test_train$' --output-on-failure
 ```

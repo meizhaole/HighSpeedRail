@@ -19,7 +19,7 @@
 **怎么测试**。在项目根目录执行。`test_waitlist` 自带 A、B 的替身，可以先测候补和菜单。
 
 ```sh
-cmake -S . -B build
+cmake -S . -B build -DBUILD_TESTING=ON -DHSR_BUILD_MEMBER_TESTS=ON
 cmake --build build --target test_waitlist --config Debug
 ctest --test-dir build -C Debug -R '^test_waitlist$' --output-on-failure
 ```
@@ -55,5 +55,7 @@ flowchart TD
 | 菜单输错、输入过长或遇到 EOF | 错误输入可重试，EOF 正常退出 |
 
 ## 交付
+
+合并后按 [项目 README](../../README.md#编译运行和测试) 跑全组共用的 `smoke`。接通真实车次查询后，在 `tests/smoke.cmake` 中用一条固定查询及预期车次号替换“业务功能未实现”的检查。
 
 公共接口、`src/main.c` 和正式程序冒烟测试的调整先与 A、B 对齐。用 `feature/c-waitlist-ui` 提交实现和测试，接入真实 A/B 后从项目根目录跑正式程序，验证查票、退票触发候补和重启。用 [C 报告模板](../reports/C模块报告.md) 记录流程图、关键代码和真实联调结果。
