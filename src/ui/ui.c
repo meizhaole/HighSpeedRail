@@ -7,11 +7,9 @@
 
 #include <string.h>
 
-HsrStatus ui_run(FILE *input, FILE *output, const char *train_path,
-                 const char *order_path, const char *waitlist_path)
+HsrStatus ui_run(FILE *input, FILE *output, const char *train_path)
 {
-    if (input == NULL || output == NULL || train_path == NULL ||
-        order_path == NULL || waitlist_path == NULL) {
+    if (input == NULL || output == NULL || train_path == NULL) {
         return HSR_INVALID_ARGUMENT;
     }
 
@@ -23,10 +21,10 @@ HsrStatus ui_run(FILE *input, FILE *output, const char *train_path,
               "5 登记候补  6 查询候补  7 取消候补  0 退出\n"
               "请选择：", output);
         if (fflush(output) == EOF) {
-            return HSR_IO_ERROR;
+            return HSR_FILE_ERROR;
         }
         if (fgets(line, sizeof line, input) == NULL) {
-            return ferror(input) ? HSR_IO_ERROR : HSR_OK;
+            return ferror(input) ? HSR_FILE_ERROR : HSR_OK;
         }
 
         if (strchr(line, '\n') == NULL && !feof(input)) {
@@ -35,7 +33,7 @@ HsrStatus ui_run(FILE *input, FILE *output, const char *train_path,
                 ch = fgetc(input);
             } while (ch != '\n' && ch != EOF);
             if (ferror(input)) {
-                return HSR_IO_ERROR;
+                return HSR_FILE_ERROR;
             }
             fputs("输入过长，请重新选择。\n", output);
             continue;
@@ -50,7 +48,7 @@ HsrStatus ui_run(FILE *input, FILE *output, const char *train_path,
         }
         if (strcmp(line, "0") == 0) {
             fputs("已退出。\n", output);
-            return fflush(output) == EOF ? HSR_IO_ERROR : HSR_OK;
+            return fflush(output) == EOF ? HSR_FILE_ERROR : HSR_OK;
         }
         if (line[0] >= '1' && line[0] <= '7' && line[1] == '\0') {
             fputs("该业务功能未实现。\n", output);

@@ -7,6 +7,6 @@
 .DS_Store
 CMakeUserPresets.json
 
-# 运行数据及事务中间文件
+# 旧版程序可能留下的本地文件
 /data/orders.txt*
 /data/waitlist.txt*

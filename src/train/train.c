@@ -1,43 +1,23 @@
 /*
- * 车次模块的空容器和待实现接口。
+ * 车次模块的空表清理和待实现接口。
  * Created on 2026-12-15
  * @author: https://github.com/meizhaole
  */
 #include "train.h"
-
-#include <stdlib.h>
-
-struct TrainStore {
-    struct TrainNode *head;
-};
-
-HsrStatus train_create(TrainStore **out)
-{
-    if (out == NULL) {
-        return HSR_INVALID_ARGUMENT;
-    }
-
-    *out = NULL;
-    TrainStore *instance = malloc(sizeof *instance);
-    if (instance == NULL) {
-        return HSR_NO_MEMORY;
-    }
-
-    instance->head = NULL;
-    *out = instance;
-    return HSR_OK;
-}
-
-void train_destroy(TrainStore *store)
-{
-    free(store);
-}
 
 HsrStatus train_load(TrainStore *store, const char *path)
 {
     (void)store;
     (void)path;
     return HSR_NOT_IMPLEMENTED;
+}
+
+void train_destroy(TrainStore *store)
+{
+    /* 接入链表节点后，在清零前逐个释放节点。 */
+    if (store != NULL) {
+        *store = (TrainStore){0};
+    }
 }
 
 HsrStatus train_query(const TrainStore *store, const char *origin,
@@ -56,15 +36,6 @@ HsrStatus train_sort(TrainResults *results, TrainSortKey key)
     (void)results;
     (void)key;
     return HSR_NOT_IMPLEMENTED;
-}
-
-void train_results_free(TrainResults *results)
-{
-    if (results != NULL) {
-        free(results->items);
-        results->items = NULL;
-        results->count = 0;
-    }
 }
 
 HsrStatus train_availability(const TrainStore *store, const Trip *trip,

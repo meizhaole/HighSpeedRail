@@ -1,47 +1,18 @@
 /*
- * 使用固定返回值并记录调用的车次替身，只供 B、C 独立测试链接。
+ * 只供 B、C 独立测试链接的车次替身。
  * Created on 2026-12-15
  * @author: https://github.com/meizhaole
  */
 #include "mock_train.h"
-
-#include <stdlib.h>
-
-struct TrainStore {
-    int placeholder;
-};
 
 MockTrain mock_train;
 
 void mock_train_reset(void)
 {
     mock_train = (MockTrain){0};
-    mock_train.query_status = HSR_NOT_FOUND;
     mock_train.availability_status = HSR_NOT_FOUND;
     mock_train.reserve_status = HSR_INSUFFICIENT_SEATS;
     mock_train.restore_status = HSR_CONFLICT;
-}
-
-HsrStatus train_create(TrainStore **out)
-{
-    if (out == NULL) {
-        return HSR_INVALID_ARGUMENT;
-    }
-
-    *out = NULL;
-    TrainStore *instance = malloc(sizeof *instance);
-    if (instance == NULL) {
-        return HSR_NO_MEMORY;
-    }
-
-    instance->placeholder = 0;
-    *out = instance;
-    return HSR_OK;
-}
-
-void train_destroy(TrainStore *store)
-{
-    free(store);
 }
 
 HsrStatus train_load(TrainStore *store, const char *path)
@@ -51,6 +22,13 @@ HsrStatus train_load(TrainStore *store, const char *path)
     return mock_train.load_status;
 }
 
+void train_destroy(TrainStore *store)
+{
+    if (store != NULL) {
+        *store = (TrainStore){0};
+    }
+}
+
 HsrStatus train_query(const TrainStore *store, const char *origin,
                       const char *destination, int quantity, TrainResults *out)
 {
@@ -58,47 +36,29 @@ HsrStatus train_query(const TrainStore *store, const char *origin,
     (void)origin;
     (void)destination;
     (void)quantity;
-    if (mock_train.query_status != HSR_OK) {
-        return mock_train.query_status;
-    }
-    if (mock_train.match.trip.train_id[0] == '\0') {
-        out->items = NULL;
+    if (mock_train.query_status == HSR_OK) {
         out->count = 0;
-        return HSR_OK;
+        if (mock_train.match.train_id[0] != '\0') {
+            out->items[0] = mock_train.match;
+            out->count = 1;
+        }
     }
-
-    TrainMatch *match = malloc(sizeof *match);
-    if (match == NULL) {
-        return HSR_NO_MEMORY;
-    }
-    *match = mock_train.match;
-    out->items = match;
-    out->count = 1;
-    return HSR_OK;
+    return mock_train.query_status;
 }
 
 HsrStatus train_sort(TrainResults *results, TrainSortKey key)
 {
     (void)results;
     (void)key;
-    return mock_train.sort_status;
-}
-
-void train_results_free(TrainResults *results)
-{
-    if (results != NULL) {
-        free(results->items);
-        results->items = NULL;
-        results->count = 0;
-    }
+    return HSR_OK;
 }
 
 HsrStatus train_availability(const TrainStore *store, const Trip *trip,
                              SeatAvailability *out)
 {
     (void)store;
+    (void)trip;
     ++mock_train.availability_calls;
-    mock_train.last_availability_trip = *trip;
     if (mock_train.availability_status == HSR_OK) {
         *out = mock_train.seats;
     }
@@ -108,12 +68,9 @@ HsrStatus train_availability(const TrainStore *store, const Trip *trip,
 HsrStatus train_reserve(TrainStore *store, const Trip *trip, int quantity)
 {
     (void)store;
-    size_t call = mock_train.reserve_calls++;
+    ++mock_train.reserve_calls;
     mock_train.last_reserve_trip = *trip;
     mock_train.last_reserve_quantity = quantity;
-    if (call < mock_train.reserve_script_count) {
-        return mock_train.reserve_script[call];
-    }
     return mock_train.reserve_status;
 }
 

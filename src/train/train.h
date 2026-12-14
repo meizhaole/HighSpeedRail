@@ -1,5 +1,5 @@
 /*
- * 车次模块接口。TrainStore 内部节点只由车次模块管理。
+ * 车次模块接口。车次节点只由车次模块管理。
  * Created on 2026-12-15
  * @author: https://github.com/meizhaole
  */
@@ -8,17 +8,17 @@
 
 #include "common.h"
 
-typedef struct TrainStore TrainStore;
+typedef struct {
+    struct TrainNode *head;
+} TrainStore;
 
-HsrStatus train_create(TrainStore **out);
+/* 调用者先用 {0} 初始化空表，加载失败时仍为空表。 */
+HsrStatus train_load(TrainStore *store, const char *path);
 void train_destroy(TrainStore *store);
 
-/* 成功时用文件中的初始容量替换当前车次表。 */
-HsrStatus train_load(TrainStore *store, const char *path);
 HsrStatus train_query(const TrainStore *store, const char *origin,
                       const char *destination, int quantity, TrainResults *out);
 HsrStatus train_sort(TrainResults *results, TrainSortKey key);
-void train_results_free(TrainResults *results);
 
 HsrStatus train_availability(const TrainStore *store, const Trip *trip,
                              SeatAvailability *out);

@@ -1,78 +1,32 @@
 /*
- * 订单模块的空容器和待实现接口。
+ * 会话订单模块的空表清理和待实现接口。
  * Created on 2026-12-15
  * @author: https://github.com/meizhaole
  */
 #include "order.h"
 
-#include <stdlib.h>
-
-struct OrderStore {
-    struct OrderNode *head;
-};
-
-HsrStatus order_create(OrderStore **out)
-{
-    if (out == NULL) {
-        return HSR_INVALID_ARGUMENT;
-    }
-
-    *out = NULL;
-    OrderStore *instance = malloc(sizeof *instance);
-    if (instance == NULL) {
-        return HSR_NO_MEMORY;
-    }
-
-    instance->head = NULL;
-    *out = instance;
-    return HSR_OK;
-}
-
 void order_destroy(OrderStore *store)
 {
-    free(store);
-}
-
-HsrStatus order_load(OrderStore *store, const char *path)
-{
-    (void)store;
-    (void)path;
-    return HSR_NOT_IMPLEMENTED;
-}
-
-HsrStatus order_replay_active(OrderStore *store, TrainStore *trains)
-{
-    (void)store;
-    (void)trains;
-    return HSR_NOT_IMPLEMENTED;
+    /* 接入链表节点后，在清零前逐个释放节点。 */
+    if (store != NULL) {
+        *store = (OrderStore){0};
+    }
 }
 
 HsrStatus order_book(OrderStore *store, TrainStore *trains,
-                     const TicketRequest *request, const char *source_waitlist_id,
-                     const char *path, Order *out)
+                     const TicketRequest *request, int *out_id)
 {
     (void)store;
     (void)trains;
     (void)request;
-    (void)source_waitlist_id;
-    (void)path;
-    (void)out;
+    (void)out_id;
     return HSR_NOT_IMPLEMENTED;
 }
 
-HsrStatus order_find(const OrderStore *store, const char *id, Order *out)
+HsrStatus order_find(const OrderStore *store, int id, Order *out)
 {
     (void)store;
     (void)id;
-    (void)out;
-    return HSR_NOT_IMPLEMENTED;
-}
-
-HsrStatus order_find_by_waitlist_id(const OrderStore *store, const char *waitlist_id,
-                                    Order *out)
-{
-    (void)store;
-    (void)waitlist_id;
     (void)out;
     return HSR_NOT_IMPLEMENTED;
 }
@@ -86,22 +40,10 @@ HsrStatus order_find_by_phone(const OrderStore *store, const char *phone,
     return HSR_NOT_IMPLEMENTED;
 }
 
-void order_results_free(OrderResults *results)
-{
-    if (results != NULL) {
-        free(results->items);
-        results->items = NULL;
-        results->count = 0;
-    }
-}
-
-HsrStatus order_refund(OrderStore *store, TrainStore *trains,
-                       const char *id, const char *path, Order *out)
+HsrStatus order_refund(OrderStore *store, TrainStore *trains, int id)
 {
     (void)store;
     (void)trains;
     (void)id;
-    (void)path;
-    (void)out;
     return HSR_NOT_IMPLEMENTED;
 }

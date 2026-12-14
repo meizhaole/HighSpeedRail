@@ -29,11 +29,11 @@ include(CTest)
 option(HSR_BUILD_MEMBER_TESTS "Build the three member test executables" OFF)
 
 if(BUILD_TESTING)
-    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/test-work/smoke/data")
-    configure_file(data/trains.txt test-work/smoke/data/trains.txt COPYONLY)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/test-work/session-smoke/data")
+    configure_file(data/trains.txt test-work/session-smoke/data/trains.txt COPYONLY)
     add_test(NAME smoke COMMAND "${CMAKE_COMMAND}"
         "-DHSR_PROGRAM=$<TARGET_FILE:high_speed_rail>"
-        "-DHSR_SMOKE_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-work/smoke"
+        "-DHSR_SMOKE_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-work/session-smoke"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke.cmake"
     )
     set_tests_properties(smoke PROPERTIES TIMEOUT 10)
