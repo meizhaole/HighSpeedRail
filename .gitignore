@@ -1,0 +1,12 @@
+# 本地构建、编辑器和系统文件
+/build/
+/build-*/
+/cmake-build-*/
+/.vscode/
+/.idea/
+.DS_Store
+CMakeUserPresets.json
+
+# 运行数据及事务中间文件
+/data/orders.txt*
+/data/waitlist.txt*
