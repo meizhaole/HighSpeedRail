@@ -13,7 +13,7 @@ int main(void)
 {
     TrainStore trains = {0};
     OrderStore orders = {0};
-    TicketRequest request = {{"HX101", "云桥", "星湾"}, "13800000000", 2};
+    TicketRequest request = {{"G6154", "广州南", "郴州西"}, "13800000000", 2};
     Order result = {0};
     OrderResults results = {0};
     int id = 0;
@@ -29,7 +29,7 @@ int main(void)
     mock_train.reserve_status = HSR_OK;
     CHECK(train_reserve(&trains, &request.trip, 2) == HSR_OK);
     CHECK(mock_train.reserve_calls == 1 && mock_train.last_reserve_quantity == 2);
-    CHECK(strcmp(mock_train.last_reserve_trip.train_id, "HX101") == 0);
+    CHECK(strcmp(mock_train.last_reserve_trip.train_id, "G6154") == 0);
     CHECK(train_restore(&trains, &request.trip, 1) == HSR_CONFLICT);
     CHECK(mock_train.restore_calls == 1 && mock_train.last_restore_quantity == 1);
 

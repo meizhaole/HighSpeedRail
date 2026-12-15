@@ -10,7 +10,7 @@ int main(void)
 {
     TrainStore trains = {0};
     TrainResults results = {0};
-    Trip trip = {"HX101", "云桥", "星湾"};
+    Trip trip = {"G6154", "广州南", "郴州西"};
     SeatAvailability seats = {0};
 
     FILE *fixture = fopen("data/trains.txt", "rb");

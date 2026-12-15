@@ -14,7 +14,7 @@ int main(void)
     TrainStore trains = {0};
     OrderStore orders = {0};
     WaitlistQueue queue = {0};
-    TicketRequest request = {{"HX101", "青岚", "星湾"}, "13800000000", 2};
+    TicketRequest request = {{"G6154", "韶关", "郴州西"}, "13800000000", 2};
     SeatAvailability seats = {0};
     WaitlistResults results = {0};
     int id = 0;
