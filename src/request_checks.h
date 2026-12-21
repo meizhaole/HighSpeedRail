@@ -1,4 +1,4 @@
-/* 仅供 C 的菜单和候补模块使用，不改变团队的公共接口。 */
+/* 仅供 网页适配层和候补模块使用，不改变团队的公共接口。 */
 #ifndef HSR_REQUEST_CHECKS_H
 #define HSR_REQUEST_CHECKS_H
 

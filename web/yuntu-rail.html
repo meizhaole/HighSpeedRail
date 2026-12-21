@@ -1,0 +1,2879 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>云途高铁 · 车票预订</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231462e8'/%3E%3Cpath d='M7 26h17l9-5L21 12H10l-2 4h13l6 4H9Z' fill='white'/%3E%3C/svg%3E"
+    />
+    <style>
+:root {
+  --ink: #162945;
+  --muted: #667892;
+  --line: #e2e9f3;
+  --blue: #1766eb;
+  --pale: #edf5ff;
+  --orange: #ed651c;
+  --green: #038c66;
+  --shadow:
+    0 8px 22px rgba(32, 72, 121, 0.065), 0 2px 6px rgba(26, 64, 113, 0.035);
+  color: var(--ink);
+  font:
+    15px/1.55 "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  background: #f4f7fb;
+  font-synthesis: weight;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  min-width: 320px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #89bbff;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button,
+a {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    box-shadow 0.16s,
+    border 0.16s,
+    transform 0.16s;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:hover,
+a:hover {
+  color: var(--blue);
+}
+.ico {
+  flex: none;
+  vertical-align: middle;
+  display: inline-block;
+}
+.wrap {
+  width: min(1440px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.topbar {
+  background: #fff;
+  position: relative;
+  z-index: 2;
+}
+.bar,
+.brand,
+nav,
+.tools,
+.user,
+.replay,
+.avatar,
+.primary,
+.outline,
+.popular,
+.popular button,
+.route-title,
+.result-title,
+.result-title h2,
+.sorting,
+.sorting button,
+.label,
+.val,
+.check,
+.seats,
+.foot,
+.foot div,
+.find,
+.stepper,
+.status,
+.tabs,
+.record-tools,
+.form-line,
+.dialog-head,
+.ticket,
+.btns,
+.demo-route,
+.rail-steps {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 68px;
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  gap: 9px;
+  color: #1258c6;
+  white-space: nowrap;
+}
+.brand svg {
+  width: 46px;
+}
+.tools {
+  margin-left: auto;
+  gap: 22px;
+  color: #405471;
+  font-size: 14px;
+}
+.vertical {
+  display: inline-block;
+  height: 18px;
+  width: 1px;
+  background: #d6dfed;
+}
+.replay,
+.user {
+  gap: 8px;
+  white-space: nowrap;
+}
+.replay svg {
+  color: var(--blue);
+}
+.avatar {
+  width: 33px;
+  height: 33px;
+  justify-content: center;
+  color: #276ed5;
+  background: #e6f1ff;
+  border-radius: 50%;
+}
+nav {
+  align-self: stretch;
+  margin-left: clamp(44px, 7.4vw, 120px);
+  gap: clamp(26px, 4vw, 64px);
+}
+nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 16px;
+  color: #354965;
+  font-weight: 500;
+}
+nav a.current {
+  font-weight: 700;
+  color: #155ff0;
+}
+nav a.current:after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 1px;
+  right: 1px;
+  height: 3px;
+  background: var(--blue);
+  border-radius: 3px 3px 0 0;
+}
+.hero,
+.small-hero {
+  position: relative;
+  background-color: #badeff;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTYwMCAzMjAiIGZpbGw9Im5vbmUiPgogPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIuODciIHkyPSIuNjUiPjxzdG9wIHN0b3AtY29sb3I9IiNkM2ViZmYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2E1ZDRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzYyYWNmNSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJoYXplIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZTlmN2ZmIiBzdG9wLW9wYWNpdHk9Ii45Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InJpZGdlIj48c3RvcCBzdG9wLWNvbG9yPSIjYjlkZmYzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTc5ZGRiIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9IndhdGVyIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM5ZWQ1ZjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0N2FjZTIiLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZm9nIj48c3RvcCBzdG9wLWNvbG9yPSIjZTVmNWZmIiBzdG9wLW9wYWNpdHk9Ii40MiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyYWlsIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMjc0OTc5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTc5MWM3Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvZHkiIHgyPSIuMTQiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYjBjN2UwIi8+PHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiNmZGZlZmUiLz48c3RvcCBvZmZzZXQ9Ii4zNiIgc3RvcC1jb2xvcj0iI2VkZjRmYyIvPjxzdG9wIG9mZnNldD0iLjY4IiBzdG9wLWNvbG9yPSIjYjZjZGU2Ii8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiM5MWIwZDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2MDdmYTciLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0id2hpdGUiIHgxPSIwIiB5MT0iMCIgeDI9Ii4yIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiLz48c3RvcCBvZmZzZXQ9Ii40NyIgc3RvcC1jb2xvcj0iI2ZhZmNmZiIvPjxzdG9wIG9mZnNldD0iLjY1IiBzdG9wLWNvbG9yPSIjZTdmMWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWRiY2UwIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNjcmVlbiIgeDE9IjAiIHgyPSIxIiB5Mj0iLjY1Ij48c3RvcCBzdG9wLWNvbG9yPSIjNTA3ZWE3Ii8+PHN0b3Agb2Zmc2V0PSIuMjciIHN0b3AtY29sb3I9IiMyODUwODMiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzE0MmQ1MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2MWEzNiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnbGFzcyIgeDE9IjAiIHkxPSIwIiB4Mj0iLjM4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzMmI0YSIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiMyODUxN2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZTdlYWUiLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0ibGluZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzYxYWVlZiIvPjxzdG9wIG9mZnNldD0iLjMyIiBzdG9wLWNvbG9yPSIjMTg2OGU2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTM0NWEyIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdsZWFtIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9Ii43Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTlmOGZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PgogIDxnIGlkPSJwYW5lIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMjMiIHJ4PSI0LjUiIGZpbGw9InVybCgjZ2xhc3MpIiBzdHJva2U9IiMwNzFmNDIiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTMgMTRWNXEwLTIgMy0yaDIybC03IDQtNiAxLTUgNVoiIGZpbGw9IiM4NWJjZTAiIG9wYWNpdHk9Ii4zMyIvPjxwYXRoIGQ9Ik0zIDE3bDUtMSAxMCAxIDEyLTV2NWwtMyAzSDRaIiBmaWxsPSIjMTUyZjUxIiBvcGFjaXR5PSIuNjIiLz48L2c+CiAgPGcgaWQ9ImNhciI+PHVzZSB4bGluazpocmVmPSIjcGFuZSIvPjx1c2UgeGxpbms6aHJlZj0iI3BhbmUiIHg9IjQyIi8+PHVzZSB4bGluazpocmVmPSIjcGFuZSIgeD0iODQiLz48dXNlIHhsaW5rOmhyZWY9IiNwYW5lIiB4PSIxMjYiLz48dXNlIHhsaW5rOmhyZWY9IiNwYW5lIiB4PSIxNjgiLz48dXNlIHhsaW5rOmhyZWY9IiNwYW5lIiB4PSIyMTAiLz48L2c+CiAgPGcgaWQ9ImRvb3IiPjxwYXRoIGQ9Ik0wIDY3VjNRMCAwIDQgMEgyNVEyOSAwIDI5IDRWNjciIHN0cm9rZT0iIzQyNjY4ZCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cmVjdCB4PSI2IiB5PSI5IiB3aWR0aD0iMTYiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSJ1cmwoI3NjcmVlbikiLz48cGF0aCBkPSJNNSA0Nmg1IiBzdHJva2U9IiMyMTRkN2IiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz4KICA8ZyBpZD0idG93ZXIiPjxwYXRoIGQ9Ik0wIDE2MEwwIDBNLTEgOWwuNyAxNk0xIDlMLjMgMjUiIHN0cm9rZT0iIzgxYjJkOSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNLTcgNDFIN0M2IDUzLTMgNjUgMSA4NkwxMyAxNjBILTEzTC0zIDg2QzEgNjMtNyA1My03IDQxIiBmaWxsPSIjYjRkYmY1Ii8+PHBhdGggZD0iTS02IDQyQzEgNjYgMCA4My0xMiAxNTlNNyA0M0MtMyA3MS0xIDk2IDEyIDE1OU0tNSA0MkwxMCAxNTlNNSA0MkwtOSAxNTlNMCA0Mkw1IDE1OU0yIDQyTC01IDE1OSIgc3Ryb2tlPSIjNzdhYmQ1IiBzdHJva2Utd2lkdGg9IjEuNyIvPjxwYXRoIGQ9Ik0tNiA0MEg2TS04IDQ0SDhNLTcgNDhIN00tNSA1Mkg1TS00IDU4SDRNLTQgNjRINE0tNCA3M0g0TS0zIDgzSDNNLTQgOTVINU0tNiAxMDdINk0tOCAxMjBIOE0tMTEgMTM0SDExIiBzdHJva2U9IiM4YWJiZGYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wIDI1VjQxIiBzdHJva2U9IiM3NGE1ZDUiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz4KICA8cGF0aCBpZD0iYmlyZCIgZD0iTTAgMHE2IDAgOSA0UTEzLTIgMjEtM3EtNyAzLTEyIDEwUTUgMyAwIDAiIGZpbGw9IiMzOTc1YWUiLz4KIDwvZGVmcz4KIDxwYXRoIGZpbGw9InVybCgjc2t5KSIgZD0iTTAgMEgxNjAwVjMyMEgweiIvPjxwYXRoIGZpbGw9InVybCgjaGF6ZSkiIGQ9Ik0wIDBIMTYwMFYzMjBIMHoiLz4KIDxnIGZpbGw9IiNmZmYiPgogIDxwYXRoIG9wYWNpdHk9Ii41NSIgZD0iTTAgNDRRNDcgNDIgNzEgNzZjNTAtOSA1OCAxMiA3OCAxNWwxMzkgMTZIMFpNNjg1IDczbDExNC0xNGMyNC0zIDI5LTE4IDU3LTE0cTMxLTIzIDU4IDZjMzctOCA0NCAxNCA4OCAxNGw2MCA4WiIvPgogIDxwYXRoIG9wYWNpdHk9Ii43NCIgZD0iTTEyMzQgNzhsMTA3LTE3cTI1LTIwIDYyLTEzYzEwLTIwIDM2LTIwIDQ5LTE3QzE0NzItMiAxNTE5LTggMTUzMiA5YzMwLTMgNDcgNiA2OCAyMXY1NFoiLz4KICA8cGF0aCBvcGFjaXR5PSIuNDgiIGQ9Ik0zMjkgNTVsNTMtNnEyMC0xMyA0OC04YzQwLTIxIDQ3IDQgNjcgNmw5MCAxMFpNMTA4NyA1Mmw1Ni02YzE1LTEgMTktMTMgNTMtOXEzNC0xMSA1MiA2bDk0IDVaIi8+CiAgPHBhdGggb3BhY2l0eT0iLjY1IiBkPSJNMTEwIDE0MVEyMjAgMTE4IDI4MiAxMzJxMzItMjQgNjAtMTEgMjQtNDcgODctMjYgMjktNyA0OSAxMyA3My0zIDEyMSAyMWw3MSAxMloiLz4KIDwvZz4KIDxjaXJjbGUgY3g9IjkyOSIgY3k9IjEwNiIgcj0iNTIiIGZpbGw9IiNmZmY4ZGQiIG9wYWNpdHk9Ii44MyIvPgogPGcgb3BhY2l0eT0iLjc4Ij48dXNlIHhsaW5rOmhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3OTcgNTcpIHJvdGF0ZSgtOCkgc2NhbGUoLjg1KSIvPjx1c2UgeGxpbms6aHJlZj0iI2JpcmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgzOSAzOSkgcm90YXRlKDExKSBzY2FsZSguNjIpIi8+PHVzZSB4bGluazpocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODI3IDcwKSByb3RhdGUoOSkgc2NhbGUoLjUpIi8+PC9nPgogPHBhdGggZmlsbD0iI2IxZDdmMSIgZD0iTTAgMTM5bDMwLTEzIDM1IDMgNjEgMjYgMzctMyA3NCAxOSA1NS0xNSA2MiA4IDc5LTE2IDQ4IDMgNTYtMjYgNDUgNiAyNyAxMiA0OC0zIDI1IDEyIDU4LTE2IDUxLTggNDItMTMgMzUtMTcgMjcgNCA0MSAxMSA4MC0yMiA3OCAxOSAxMDItMjYgNzIgNiA0NyAxMCAxMzUtMjQgMTUwIDMydjEwNEgwWiIvPgogPHBhdGggZmlsbD0idXJsKCNyaWRnZSkiIG9wYWNpdHk9Ii42NSIgZD0iTTAgMTMxcTc4IDkgMTMwIDQzbDcwLTMgNzggMTUgOTItMTUgNTIgNyA2Mi0xMCA2My0yMiA1MCAxMiA1NS00IDExMiA5IDg1LTMxIDUzIDQgNzMtMjIgNTggOCA0NC0yMCA2OSAxMCA5Ni0xMSA5MiA4IDUzLTIwIDk5IDkgOTMtMjcgMzEgOHYxNDlIMFoiLz4KIDwhLS0gQSByaXZlciBza3lsaW5lLCBkcmF3biBhcyBhIGxvdyBjb250cmFzdCBiYWNrZ3JvdW5kIGZvciB0aGUgc3RhdGlvbiBzZWFyY2guIC0tPgogPGcgb3BhY2l0eT0iLjg5IiBmaWxsPSIjOTZjNWU4Ij4KICA8cGF0aCBkPSJNNDc0IDE5MnYtMTloMzB2LTI0aDEydjE1aDE0di0zN2gxOHYzOGg3di0xMWg4di00MGgxNnY1NGg1di0yOWgxNXYxN2gxNnYtMzRoN3YtOWgxMXY3aDZ2NjNoMjR2LTI1aDEydi0yN2gxMnY0Mmg3di02M2wxNy03djcwaDIwdi0xNmgxMXYtMTJoMTh2MTZoMTd2LTM0aDE3djEzaDEydjE2aDE3djM5WiIvPgogIDxwYXRoIGQ9Ik01ODQgMTg2bDItODQgMTAtMTUgNSAxNCA0IDg1Wk03MTMgMTg0bDEtNDAgOS01MCA4IDE3IDQgNzJaIiBmaWxsPSIjODZiNWRlIi8+CiAgPHVzZSB4bGluazpocmVmPSIjdG93ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2NSAzMCkiLz4KICA8cGF0aCBkPSJNNTI0IDE4MnYtMTNoMTl2OGgxNHYtMzBoMTF2N2g1djI1aDQ3di0zOWgxMXYzM2gxMHYtNWg3djE3aDMxdi0zNmgxMnYyNWgyMXYtMTVoN3YxOGgyMHYtNDNoMTB2NDloMTh2LTMyaDIwdjI1aDE5di0xOGg5djI0SDUyNFoiIGZpbGw9IiM3MWE5ZDciLz4KICA8cGF0aCBkPSJNNTkyIDEwOHY2N001OTYgMTAzdjcyTTYyOSAxMjF2MThNNzA5IDExM3Y0Nk03MTggMTM5djM3TTcyNCAxMTB2NjZNNzQyIDE0MnYzMk03NDYgMTQydjMyIiBzdHJva2U9IiNkM2VhZmEiIHN0cm9rZS13aWR0aD0iMS42Ii8+CiA8L2c+CiA8cGF0aCBmaWxsPSIjNmJhYWQ2IiBkPSJNMCAxNTFxNTYgMjEgMTMzIDIybDcyIDE0IDEwMi00IDY2IDRoNjRsMTM0IDMgNDAtNiA2NC0xIDc3LTQgMzkgMSA1Ny0yMSAzNi01IDEwMi0zNyAxODAgMTcgMTM3LTQ0IDEyMSAxMSA4MS0yNyA5NSAzdjE3NUgwWiIvPgogPHBhdGggZmlsbD0idXJsKCN3YXRlcikiIGQ9Ik0wIDE5NHEzNjYgNiA2MzctNGwxOTYtNi0yNSAzNyAxNSA5OUgwWiIvPgogPHBhdGggZD0iTTI3IDIwOGgyNTBtNDIgNGgyMG0zNy0xNGgxMTBtNjgtNGg3OW0tMzYgNWg0N200MS00aDM1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii44Ii8+CiA8cGF0aCBmaWxsPSIjODZiYmQxIiBkPSJNMCAxNjJxMzQgMTQgNTAgMTIgMzUgNCA5NyAyOGw5MCAyMkgwWiIvPgogPHBhdGggZmlsbD0idXJsKCNmb2cpIiBkPSJNMCAwSDE2MDBWMzIwSDB6Ii8+CiA8IS0tIEVsZXZhdGVkIHZpYWR1Y3QgYW5kIHJhaWxzIC0tPgogPHBhdGggZmlsbD0iIzZlOTliZCIgZD0iTTg3MiAyNDZoNjFsLTE3IDE3djU3aC0yOXYtNTdabTE5NS0zM2g2M2wtMTMgMTl2ODhoLTM2di04N1ptMjA0LTMyaDY5bC0xNiAxN3YxMjJoLTM2VjE5OVptMjAxLTMzaDcwbC0xNCAyNHYxNDhoLTM4VjE3NVoiLz4KIDxwYXRoIGZpbGw9InVybCgjcmFpbCkiIGQ9Ik02OTYgMjY1TDE2MDAgMTA4djUwTDcwOSAyOTVaIi8+CiA8cGF0aCBmaWxsPSIjYTljOGUxIiBkPSJNNjk2IDI3MWw5MDQtMTQ4djE4TDY5NiAyODVaIi8+CiA8cGF0aCBkPSJNNjc2IDI2OGw5MjQtMTQ4IiBzdHJva2U9IiNlZmY5ZmYiIHN0cm9rZS13aWR0aD0iNSIvPgogPHBhdGggZD0iTTY4MyAyNjFsOTE3LTE1MSIgc3Ryb2tlPSIjMTUyZTUyIiBzdHJva2Utd2lkdGg9IjgiLz4KIDxwYXRoIGQ9Ik03MzcgMjQ5bDg2My0xNDIiIHN0cm9rZT0iIzU3OTFjNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiA8IS0tIEV4cHJlc3M6IHNpZGUgZWxldmF0aW9uIGZvbGxvd3MgdGhlIHRyYWNrLCB3aXRoIGEgc3dlcHQgY2FiIGFuZCB3cmFwYXJvdW5kIGdsYXppbmcuIC0tPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAtNykiPgogIDxwYXRoIGQ9Ik04MzkgMjMybDIxLTggNzQwLTE0MnYzOUw4ODEgMjM3WiIgZmlsbD0iIzE4MmY1MiIvPgogIDxwYXRoIGQ9Ik04OTYgMjEyTDE2MDAgOTF2MTdMODk1IDIyNloiIGZpbGw9IiMzZTU4NzYiLz4KICA8cGF0aCBmaWxsPSIjNDI1ZTdlIiBkPSJNMTA5MyAxMTZsMjAtMTIgMTA1LTE2IDcgOFptMjIxLTM3IDEwLTYgNDgtNiA4IDVabTEwMi0xOCAxMy02IDg4LTExIDYgNVoiLz4KICA8cGF0aCBkPSJNODI4IDIxNWM0LTE2IDM2LTMyIDc2LTQ4bDY0LTM0YzI1LTE0IDU2LTE5IDgxLTIyTDE2MDAgMzl2NzFMMTExMCAyMDAgOTA3IDIzMGwtNTkgMnEtMjMtMS0yMC0xNyIgZmlsbD0idXJsKCNib2R5KSIvPgogIDxwYXRoIGZpbGw9IiNmYmZkZmYiIGQ9Ik04OTMgMTcybDc2LTQxYzI1LTE0IDU3LTE5IDgzLTIybDU0OC03MXY4bC01NDkgNzRjLTQzIDYtOTAgMjctMTU4IDUyIi8+CiAgPHBhdGggZmlsbD0iIzY4OGJiMSIgZD0iTTEwOTkgMTI0bDUwMS02OHYzN2wtNTAyIDc2WiIvPgogIDxwYXRoIGZpbGw9InVybCgjc2NyZWVuKSIgZD0iTTEwOTggMTI5bDUwMi03MXYzMmwtNTA0IDc3WiIvPgogIDxwYXRoIGQ9Ik0xMTEwIDE3Mmw0OTAtNzZ2OGwtNDkwIDgwWiIgZmlsbD0iI2UxZjFmZiIvPgogIDxwYXRoIGQ9Ik0xMDQwIDE5M2w1NjAtOTB2NmwtNTYwIDk1WiIgZmlsbD0idXJsKCNsaW5lKSIvPgogIDxwYXRoIHN0cm9rZT0iIzUyNzA5NyIgc3Ryb2tlLXdpZHRoPSIxIiBkPSJNMTEwMSAxOTJsNDk5LTgxTTExMjYgMTI0bDQ3NC02OCIvPgogIDxnIHRyYW5zZm9ybT0ibWF0cml4KC44OSAtLjEzIDAgMSAxMTYyIDEyNSkiPjx1c2UgeGxpbms6aHJlZj0iI2NhciIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCguNjUgLS4wOTMgMCAuODIgMTQ3NSA4MSkiPjx1c2UgeGxpbms6aHJlZj0iI2NhciIvPjwvZz4KICA8dXNlIHhsaW5rOmhyZWY9IiNkb29yIiB0cmFuc2Zvcm09Im1hdHJpeCguOTIgLS4xNCAwIDEgMTExNyAxMjYpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjZG9vciIgdHJhbnNmb3JtPSJtYXRyaXgoLjggLS4xMiAwIC44MSAxMzg3IDg4KSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2Rvb3IiIHRyYW5zZm9ybT0ibWF0cml4KC44IC0uMTIgMCAuODEgMTQzNCA4MSkiLz4KICA8cGF0aCBmaWxsPSIjM2I1MjcyIiBkPSJNMTQxNSA2NWw5LTF2NzVsLTkgMnoiLz48cGF0aCBkPSJNMTQxNyA2NnY3M200LTczdjcyIiBzdHJva2U9IiMxNDJkNDkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Ik0xMTQ4IDEyNnY0Mm0yMjctNzd2NDNNMTQ2MiA3NnY0MiIgc3Ryb2tlPSIjOGRhN2JmIi8+CiAgPHBhdGggZD0iTTExMjAgMTg1bDI1My00MW02NS0xMSAxNjItMjYiIHN0cm9rZT0iIzc2YTlkMyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cGF0aCBkPSJNMTE1OCAxMTVsODctMTJtNzctMTAgNjYtOW03MC05IDE0Mi0yMCIgc3Ryb2tlPSIjYTZjNmRmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZyBmaWxsPSIjNDc2MzgxIj48cGF0aCBkPSJNMTE0MyAxOTFsNTAtOS00IDgtMzcgNlpNMTMyMCAxNjJsNTQtOS01IDYtNDIgOFpNMTQ0MCAxNDBsNTUtOS02IDgtNDMgN1oiLz48L2c+CiAgPHBhdGggZmlsbD0idXJsKCN3aGl0ZSkiIGQ9Ik04MjggMjEzYzQtMTIgMjQtMjUgNjEtNDAgMzktMTYgNTktMzMgODQtNDNxMzQtMTYgNzQtMTlsNjItN3Y4OEw5MTAgMjI1cS01MyA5LTc0IDQtMTQtNC04LTE2Ii8+CiAgPHBhdGggZD0iTTgzMyAyMTFxMjMtMTcgODAtMjhjMjctNCA2OS0xNiAxMDMtNDBsMjktMTcgNTAtMTIgMTUgMnY1NGwtMTA5IDIwLTEyNyAyNi00NCAzWiIgZmlsbD0idXJsKCNnbGVhbSkiLz4KICA8cGF0aCBmaWxsPSIjYmZkMWU2IiBkPSJNODI5IDIxOGMyNCAxMCAxMDctMTMgMTQ0LTIzIDYwLTE3IDg2LTIwIDEzNy0yOHYyM0w5MjYgMjI1Yy0zMiA2LTczIDExLTkyIDVxLTEwLTUtNS0xMloiLz4KICA8cGF0aCBkPSJNODI5IDIxOGMxOCA2IDUyLTEgMTAzLTEwIDcyLTE1IDk2LTE4IDE3OC0zMnY5bC0xNjggMjlxLTExMiAyMi0xMTMgNFoiIGZpbGw9InVybCgjbGluZSkiLz4KICA8cGF0aCBkPSJNODQ2IDIzMHEyMSAzIDgyLThsMTgyLTMxdjlsLTE3NyAzMHEtNTAgMTAtODcgMCIgZmlsbD0iIzQ1NjQ4YSIvPgogIDxwYXRoIGQ9Ik04NzggMTc4cTQ2LTE3IDk5LTQ5IDE4LTkgNDYtMTAtMzIgMjEtNzAgNDNjLTIyIDE0LTU0IDIwLTc1IDE2WiIgZmlsbD0iIzk4YjVjZSIvPgogIDxwYXRoIGQ9Ik04ODAgMTc3cTIxLTcgNTYtMjZsMzctMTlxOS01IDMwLTdsMTcgMWMtMTAgMTMtMzUgMzItNjEgNDFxLTM5IDE2LTc5IDEwIiBmaWxsPSJ1cmwoI3NjcmVlbikiLz4KICA8cGF0aCBkPSJNODkwIDE3NWw0OS0yM3EzMS0xOSA2MS0yNGwtMjYgMTYtMjMgMTUtMjkgNVoiIGZpbGw9IiM2ZmFkZDUiIG9wYWNpdHk9Ii40OCIvPgogIDxwYXRoIGQ9Ik05MTggMTc0cTMzLTUgNjEtMjNsLTIyIDE1LTIzIDdaIiBmaWxsPSIjZDhlY2ZmIiBvcGFjaXR5PSIuNyIvPgogIDxwYXRoIGQ9Ik05NjQgMTUzbDEyLTEybS00MiAyOCAxNC02bS0zMiAxMiAyLTUiIHN0cm9rZT0iIzA3MWIzOSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik05OTggMTU5bDM2LTI4cTEwLTggMjktMTBsOS0xLTEyIDE2cS00IDYtMTYgMTBsLTQ1IDE0WiIgZmlsbD0iIzE5MzY1NCIvPgogIDxwYXRoIGQ9Ik0xMDA4IDE1NWwzMC0yM3E0LTQgMjItN2wtOCA3LTkgN1oiIGZpbGw9IiMzZjY1ODciLz4KICA8cGF0aCBkPSJNMTA3MCAxNzl2LTUybDgtOCAyMS0zdjYybC0yOSA1WiIgc3Ryb2tlPSIjN2Y5Y2I5IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDxwYXRoIGQ9Ik0xMDc2IDE0NnYtMTVsNS03IDEyLTJ2MjBaIiBmaWxsPSJ1cmwoI3NjcmVlbikiLz4KICA8cGF0aCBkPSJNMTA3NiAxNjJsNS0xIiBzdHJva2U9IiMyNTQyNjMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Ik05NDggMTkzcTIwLTExIDQ2LTE1bC0xNyAxM3EtMTYgNi0yOSAyWiIgZmlsbD0iIzIzM2Y2MiIvPgogIDxwYXRoIGQ9Ik05NTcgMTkxbDMwLTEwLTEyIDhxLTEyIDQtMTggMiIgZmlsbD0iI2JkZTZmYyIvPgogIDxwYXRoIGQ9Ik05NjYgMTg5bDEyLTQiIHN0cm9rZT0iI2ZmZmNlYiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04MzEgMjEybDgtOCA4LTQtOSA5WiIgZmlsbD0iIzE5NDA2OSIvPgogIDxwYXRoIGQ9Ik04NDEgMjA5cTMwLTMgNjYtMTUtMzkgMTktNjYgMTUiIGZpbGw9IiNiOGQyZTgiLz4KICA8cGF0aCBkPSJNODM4IDIxN3E0LTUgMTYtNWgxMWwtMTUgNloiIHN0cm9rZT0iIzgwOWFiNSIvPgogIDxwYXRoIGQ9Ik0xMDA0IDE3MGwyMS00IDktNy0xOCAzWm0xMSA1IDI0LTUgOC02LTIxIDRaIiBmaWxsPSIjMjA2YWNiIi8+CiAgPHBhdGggZmlsbD0idXJsKCNnbGVhbSkiIG9wYWNpdHk9Ii40IiBkPSJNMTE1MCAxMDJsMTE5LTE4LTYzIDk0LTEyMCAxNlpNMTM5MyA3MGw1OS05LTU4IDc4LTYzIDExWiIvPgogPC9nPgogPHBhdGggZD0iTTc5MSAyNDdsODA5LTEyOSIgc3Ryb2tlPSIjMjMyZjRjIiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGQ9Ik03MzIgMjYxbDg2OC0xMzYiIHN0cm9rZT0iI2MwZGNmMSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPg0K");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  isolation: isolate;
+}
+.hero {
+  height: clamp(216px, 25vh, 274px);
+}
+.hero:before,
+.small-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(227, 244, 255, 0.42),
+    rgba(213, 235, 255, 0.55) 26%,
+    transparent 54%
+  );
+}
+.hero-copy {
+  padding-top: clamp(33px, 4.6vh, 50px);
+}
+.hero h1 {
+  color: #102f5c;
+  font-size: clamp(34px, 3.05vw, 52px);
+  line-height: 1.28;
+  letter-spacing: 0.045em;
+  font-weight: 800;
+}
+.popular {
+  gap: 16px;
+  margin-top: 18px;
+  color: #284d71;
+  font-size: 14px;
+}
+.popular > span {
+  color: #496889;
+}
+.popular button {
+  gap: 4px;
+  font-weight: 500;
+}
+.popular button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.search-wrap {
+  margin-top: -47px;
+  position: relative;
+}
+#search-box {
+  background: #fff;
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 44px minmax(0, 1fr) minmax(0, 1.27fr)
+    minmax(0, 0.85fr) minmax(142px, 0.96fr);
+  column-gap: 12px;
+  align-items: center;
+  box-shadow:
+    0 6px 26px #1e57931a,
+    0 2px 6px #1d396b08;
+  border: 1px solid #edf2fb;
+  border-radius: 18px;
+  position: relative;
+  z-index: 1;
+}
+.field {
+  position: relative;
+  min-width: 0;
+}
+.field > button {
+  width: 100%;
+  text-align: left;
+  display: block;
+}
+.field > button:hover,
+.field > button[aria-expanded="true"] {
+  color: var(--blue);
+}
+.field.to {
+  padding-left: 8px;
+}
+.field.date,
+.field.qty {
+  padding-left: clamp(12px, 1.6vw, 24px);
+  border-left: 1px solid #e0e6f0;
+}
+.label {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 7px;
+}
+.label svg {
+  color: #6984a5;
+}
+.val {
+  font-size: 23px;
+  line-height: 1.36;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  gap: 10px;
+}
+.from .val,
+.to .val {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.val small {
+  font-size: 14px;
+  color: #596d89;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.val svg {
+  margin-left: auto;
+  color: #7589a4;
+}
+.swap {
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  background: #f0f6ff;
+  color: var(--blue);
+  border: 1px solid #cce1ff;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+}
+.swap:hover {
+  background: #dbeaff;
+  transform: rotate(180deg);
+}
+.primary,
+.outline {
+  justify-content: center;
+  font-weight: 600;
+  gap: 8px;
+  border-radius: 9px;
+  min-height: 40px;
+  padding: 0 22px;
+  white-space: nowrap;
+}
+.primary {
+  background: var(--blue);
+  color: #fff;
+}
+.primary:hover {
+  color: #fff;
+  background: #0755ce;
+  box-shadow: 0 4px 12px #1065e830;
+}
+.outline {
+  color: var(--blue);
+  border: 1px solid #b1cdfd;
+  background: #fff;
+}
+.outline:hover {
+  background: var(--pale);
+  border-color: #629efa;
+}
+.primary.search-btn {
+  font-size: 18px;
+  min-height: 53px;
+  box-shadow: 0 5px 14px #0964ec2e;
+  border-radius: 11px;
+  letter-spacing: 0.04em;
+  background: linear-gradient(110deg, #2276fa, #0b5de9);
+}
+.search-btn:hover {
+  background: #0959dc;
+}
+.result-title {
+  justify-content: space-between;
+  margin: 23px 0 14px;
+}
+.result-title h2 {
+  font-size: 23px;
+  gap: 18px;
+  letter-spacing: 0.01em;
+}
+.route-title {
+  gap: 12px;
+  white-space: nowrap;
+}
+.route-title svg {
+  color: #536d90;
+}
+.total {
+  color: #71819a;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.total b {
+  font-size: 16px;
+  color: var(--blue);
+  margin: 0 1px;
+}
+.sorting {
+  gap: 22px;
+  color: #596b85;
+  font-size: 14px;
+}
+.check {
+  gap: 7px;
+  cursor: pointer;
+}
+.check input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+.sorting button {
+  gap: 4px;
+}
+.sorting .sort-on {
+  color: var(--blue);
+  font-weight: 600;
+}
+.sort-icon {
+  display: inline-flex;
+  opacity: 0.66;
+}
+.sort-on .sort-icon {
+  opacity: 1;
+}
+.sort-icon.desc {
+  transform: rotate(180deg);
+}
+.train-table,
+.records-card,
+.empty,
+.stats {
+  border: 1px solid #e3eaf3;
+  box-shadow: 0 2px 7px #24457905;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.grid-trip {
+  display: grid;
+  grid-template-columns:
+    minmax(146px, 1.35fr) repeat(3, minmax(80px, 1.08fr))
+    minmax(94px, 1fr) minmax(74px, 0.85fr) 106px;
+  align-items: center;
+  padding: 0 clamp(19px, 2.05vw, 30px);
+  text-align: center;
+  gap: 10px;
+}
+.table-header {
+  height: 42px;
+  background: #e9f1fd;
+  color: #4d6584;
+  font-size: 14px;
+  font-weight: 500;
+}
+.grid-trip > :first-child {
+  text-align: left;
+}
+.grid-trip > :last-child {
+  justify-self: end;
+  width: 106px;
+  text-align: center;
+}
+.train-row + .train-row {
+  border-top: 1px solid #e7edf5;
+}
+.trip-line {
+  min-height: 84px;
+  transition: background 0.18s;
+}
+.trip-line:hover {
+  background: #f9fcff;
+}
+.train-code > div,
+.train-code > span {
+  display: flex;
+  align-items: center;
+}
+.train-code > div {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.train-code strong {
+  font:
+    700 21px/1.35 Arial,
+    sans-serif;
+  color: #172e4e;
+}
+.train-code em {
+  font:
+    500 11px/1.2 "Microsoft YaHei",
+    sans-serif;
+  border-radius: 5px;
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.early {
+  color: #0b67cc;
+  background: #e8f2ff;
+}
+.fast {
+  color: #008263;
+  background: #def8ef;
+}
+.train-code > span,
+.time > span,
+.way {
+  font-size: 13px;
+  color: #667b96;
+}
+.train-code > span {
+  gap: 4px;
+  margin-top: 6px;
+}
+.time strong {
+  display: block;
+  font:
+    700 26px/1.25 Arial,
+    sans-serif;
+  color: #162a46;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+}
+.time > span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #455d7c;
+}
+.way {
+  display: grid;
+  justify-self: center;
+  justify-items: center;
+  width: min(100%, 132px);
+  gap: 4px;
+  line-height: 1.4;
+}
+.way span:first-child {
+  font-variant-numeric: tabular-nums;
+}
+.route-line {
+  width: 100%;
+  height: 1.5px;
+  display: block;
+  background: #bfd0e4;
+  position: relative;
+  margin: 3px 0 0;
+}
+.route-line:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 9px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: #afc3dc;
+  transform: rotate(36deg);
+  transform-origin: right;
+}
+.way > span:last-child {
+  font-size: 12px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.way.opened svg {
+  transform: rotate(180deg);
+}
+.seats {
+  color: var(--green);
+  gap: 7px;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 500;
+}
+.seats.low {
+  color: #db7400;
+}
+.seats.short {
+  color: #8a755c;
+}
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.price {
+  font:
+    700 24px/1.3 Arial,
+    sans-serif;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+.price small {
+  font-size: 16px;
+  font-weight: 600;
+}
+.price small:first-child {
+  margin-right: 3px;
+}
+.buy {
+  min-height: 39px;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  border-radius: 8px;
+}
+.buy.outline {
+  letter-spacing: 0;
+}
+.foot {
+  justify-content: space-between;
+  font-size: 13px;
+  color: #7488a2;
+  padding: 22px 0 30px;
+  gap: 15px;
+}
+.foot > div {
+  gap: 7px;
+}
+.foot button {
+  flex: none;
+}
+.track {
+  overflow: auto;
+  display: flex;
+  padding: 19px 3% 23px;
+  background: #f7faff;
+  box-shadow: inset 0 1px #eef2f9;
+}
+.stop {
+  min-width: 87px;
+  text-align: center;
+  display: grid;
+  gap: 11px;
+  flex: 1;
+  position: relative;
+  color: #8b9aaf;
+  font-size: 13px;
+}
+.stop time {
+  font-size: 12px;
+}
+.stop i {
+  height: 2px;
+  background: #d5dfec;
+  position: relative;
+}
+.stop i:after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  border: 2px solid #b5c6dc;
+  background: white;
+  border-radius: 50%;
+}
+.stop.in i {
+  background: #83b1ff;
+}
+.stop.in i:after {
+  border-color: #6198ee;
+}
+.stop.endpoint i:after {
+  background: #146cee;
+  border-color: #146cee;
+}
+.stop.endpoint {
+  font-weight: bold;
+  color: #1162d8;
+}
+.stop.in:not(.endpoint) {
+  color: #4f6890;
+}
+.stop:first-child i {
+  margin-left: 50%;
+}
+.stop:first-child i:after {
+  left: 0;
+}
+.stop:last-child i {
+  margin-right: 50%;
+}
+.stop:last-child i:after {
+  left: 100%;
+}
+.popover {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 0;
+  background: white;
+  width: 385px;
+  padding: 18px;
+  box-shadow:
+    0 12px 38px #16386a29,
+    0 2px 5px #0c345e12;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  z-index: 3;
+  font-size: 14px;
+}
+.popover strong {
+  display: block;
+  margin-bottom: 14px;
+}
+.dates,
+.grid-stations,
+.choices {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(5, 1fr);
+}
+.locations {
+  max-height: 264px;
+  overflow: auto;
+  margin-top: 12px;
+  scrollbar-width: thin;
+}
+.grid-stations {
+  grid-template-columns: repeat(4, 1fr);
+}
+.dates button,
+.choices button,
+.grid-stations button {
+  border-radius: 7px;
+  padding: 7px 1px;
+  font-size: 13px;
+}
+.dates button {
+  display: grid;
+  gap: 2px;
+}
+.picked,
+.dates button:hover,
+.grid-stations button:hover,
+.choices button:hover {
+  background: #e6f1ff;
+  color: var(--blue);
+}
+.dates button.picked,
+.qty-pop .picked {
+  background: var(--blue);
+  color: white;
+}
+.qty-pop {
+  width: 230px;
+}
+.choices {
+  margin: 10px 0 14px;
+  grid-template-columns: repeat(6, 1fr);
+}
+.stepper {
+  height: 40px;
+  border: 1px solid #d2dfed;
+  border-radius: 9px;
+  justify-content: space-between;
+}
+.stepper button {
+  color: var(--blue);
+  height: 100%;
+  min-width: 37px;
+}
+.stepper input {
+  min-width: 40px;
+  width: 50px;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none !important;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+.find,
+.mobile input {
+  border: 1px solid #d7e1ee;
+  background: #fff;
+  border-radius: 9px;
+  height: 42px;
+  gap: 8px;
+  padding: 0 13px;
+  color: #8295ac;
+}
+.find input {
+  outline: none !important;
+  border: none;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  font-size: 14px;
+}
+.find:focus-within,
+.mobile input:focus,
+.stepper:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1766eb10;
+  outline: none;
+}
+.locations .note {
+  font-size: 12px;
+  margin: 9px;
+}
+.small-hero {
+  height: 210px;
+  background-position: center 45%;
+}
+.small-hero .wrap {
+  padding-top: 45px;
+}
+.small-hero h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  color: #153868;
+}
+.small-hero p {
+  color: #375677;
+  font-size: 15px;
+  max-width: 48%;
+}
+.records {
+  position: relative;
+  margin-top: -50px;
+}
+.record-tools,
+.topline {
+  justify-content: space-between;
+}
+.record-tools {
+  padding: 20px 29px;
+  border-bottom: 1px solid var(--line);
+  gap: 15px;
+}
+.tabs {
+  gap: 25px;
+}
+.tabs button {
+  min-height: 39px;
+  white-space: nowrap;
+}
+.tabs small {
+  margin-left: 3px;
+}
+.tabs button.selected {
+  color: var(--blue);
+  font-weight: bold;
+  box-shadow: inset 0 -2px var(--blue);
+}
+.stats {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 28px 16px;
+  box-shadow: var(--shadow);
+}
+.stats div {
+  flex: 1;
+  text-align: center;
+}
+.stats div + div {
+  border-left: 1px solid #e6edf6;
+}
+.stats span,
+.summary small,
+.demo-route small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stats div:nth-child(2) strong,
+.stats div:nth-child(5) strong {
+  color: var(--blue);
+}
+.stats button {
+  margin: 0 12px 0 30px;
+}
+.empty {
+  min-height: 325px;
+  padding: 55px 12px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+}
+.empty h3 {
+  font-size: 19px;
+}
+.empty > div,
+.success-mark {
+  background: #edf5ff;
+  color: var(--blue);
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin: 0 auto 5px;
+}
+.empty p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.empty button {
+  margin-top: 10px;
+}
+.records-card .empty {
+  border: 0;
+  box-shadow: none;
+}
+.topline {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #627690;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 15px;
+}
+.status {
+  font-weight: 600;
+  font-size: 14px;
+  color: #8594a6;
+}
+.status.pending {
+  color: #da7100;
+}
+.status.converted,
+.status.active {
+  color: var(--green);
+}
+.record {
+  padding: 21px 30px 26px;
+}
+.record + .record {
+  border-top: 8px solid #f3f7fb;
+}
+.summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 1fr 0.8fr auto;
+  gap: 20px;
+  padding-top: 18px;
+}
+.summary b {
+  font-size: 20px;
+}
+.summary .route-title {
+  display: inline-flex;
+  margin-left: 24px;
+  font-weight: 600;
+  font-size: 18px;
+}
+.summary small {
+  margin-top: 6px;
+}
+.summary .price {
+  font-size: 21px;
+}
+.summary .price small {
+  display: inline;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  border: 0;
+  width: min(468px, 94vw);
+  border-radius: 19px;
+  padding: 0;
+  box-shadow: 0 25px 95px #00163533;
+  color: var(--ink);
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #0a244c69;
+  backdrop-filter: blur(4px);
+}
+.dialog-head {
+  padding: 23px 26px 18px;
+  justify-content: space-between;
+}
+.dialog-head h2 {
+  font-size: 21px;
+}
+.dialog-head button {
+  color: #788ca3;
+  border-radius: 50%;
+  height: 31px;
+  width: 31px;
+}
+.dialog-head button:hover {
+  background: var(--pale);
+  color: var(--blue);
+}
+.dialog-body {
+  padding: 0 26px 26px;
+}
+.stub {
+  border-radius: 13px;
+  background: linear-gradient(115deg, #ebf5ff, #f0f6ff);
+  padding: 16px 20px;
+}
+.stub > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stub > div:first-child {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed #c4d9f5;
+  color: #546e8d;
+  font-size: 14px;
+}
+.stub b {
+  color: #1666d6;
+  font-size: 17px;
+}
+.journey > div {
+  display: grid;
+  font-size: 14px;
+  color: #475f80;
+}
+.journey strong {
+  font-size: 25px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.journey > div:last-child {
+  text-align: right;
+}
+.journey .via {
+  font-size: 13px;
+  text-align: center;
+  min-width: 28%;
+  gap: 5px;
+}
+.form-line {
+  justify-content: space-between;
+  padding: 19px 0;
+}
+.mobile {
+  display: grid;
+  gap: 9px;
+}
+.mobile input {
+  width: 100%;
+  height: 46px;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.subtle,
+.note,
+.help p,
+.result p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.mobile + .subtle {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.form-line .subtle {
+  font-size: 13px;
+  margin-left: 6px;
+}
+.notice:not(:empty) {
+  margin-top: 14px;
+  background: #fff4e5;
+  color: #9e540c;
+  font-size: 14px;
+  border-radius: 10px;
+  line-height: 1.7;
+  padding: 12px 14px;
+}
+.notice.blue {
+  background: #eaf4ff;
+  color: #245893;
+  margin-bottom: 15px;
+}
+.form-line.amount {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+}
+.form-error:not(:empty) {
+  font-size: 14px;
+  color: #bb4120;
+  margin-bottom: 12px;
+}
+.wide {
+  width: 100%;
+  height: 46px;
+}
+.btns {
+  gap: 14px;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+.btns button {
+  min-height: 44px;
+}
+.result {
+  text-align: center;
+  margin: 10px 0 26px;
+}
+.result h2 {
+  font-size: 22px;
+  margin: 16px 0 9px;
+}
+.success-mark {
+  color: #008760;
+  background: #e2f8f1;
+}
+.profile-menu {
+  margin-top: 16px;
+}
+.profile-menu button {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+.profile-menu button svg:last-child {
+  margin-left: auto;
+}
+.help h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.help p {
+  margin-bottom: 16px;
+}
+dialog.tour {
+  width: min(590px, 94vw);
+}
+.demo-route {
+  gap: 14px;
+  font-size: 17px;
+}
+.demo-route b {
+  color: var(--blue);
+}
+.demo-route small {
+  margin-left: auto;
+}
+.rail-steps {
+  gap: 5px;
+  margin-top: 22px;
+}
+.rail-steps span {
+  padding: 8px 2px;
+  font-size: 14px;
+  flex: 1;
+  text-align: center;
+  color: #7689a5;
+  background: #f0f4f9;
+  border-radius: 6px;
+}
+.rail-steps .reached {
+  background: #1869e8;
+  color: white;
+}
+.tour .stats {
+  box-shadow: none;
+  margin-top: 14px;
+  margin-bottom: 10px;
+  padding: 15px 2px;
+}
+.tour .stats strong {
+  font-size: 19px;
+}
+.demo-waits > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.3fr 1fr 1.3fr;
+  font-size: 14px;
+  padding: 11px 5px;
+}
+.demo-waits > div + div {
+  border-top: 1px dashed var(--line);
+}
+.demo-waits .status {
+  justify-content: flex-end;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 12px);
+  background: #102944;
+  color: white;
+  border-radius: 10px;
+  z-index: 8;
+  font-size: 14px;
+  padding: 12px 20px;
+  opacity: 0;
+  transition: 0.18s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.fresh {
+  animation: show 0.24s ease-out;
+}
+@keyframes show {
+  from {
+    opacity: 0.55;
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 1180px) {
+  .wrap {
+    width: calc(100% - 64px);
+  }
+  .grid-trip {
+    padding: 0 2.25%;
+    grid-template-columns:
+      minmax(134px, 1.35fr) repeat(3, minmax(66px, 1fr))
+      minmax(78px, 1fr) minmax(65px, 0.86fr) 84px;
+  }
+  .grid-trip > :last-child {
+    width: 84px;
+  }
+  .time strong {
+    font-size: 24px;
+  }
+  .train-code strong {
+    font-size: 19px;
+  }
+  .price {
+    font-size: 22px;
+  }
+  .train-code > div {
+    gap: 6px;
+  }
+  .train-code em {
+    padding: 4px;
+  }
+  .popular {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .field.date,
+  .field.qty {
+    padding-left: 14px;
+  }
+  .val {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .field.to {
+    padding-left: 17px;
+  }
+  #search-box {
+    padding: 17px 20px;
+    column-gap: 9px;
+  }
+  .tools {
+    gap: 15px;
+  }
+  .hero {
+    background-position: 47% center;
+  }
+  .small-hero p {
+    max-width: 52%;
+    font-size: 14px;
+  }
+}
+@media (max-width: 970px) {
+  .wrap {
+    width: 94%;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 40px;
+  }
+  .bar {
+    height: 66px;
+  }
+  nav {
+    gap: 25px;
+    margin-left: 32px;
+  }
+  nav a {
+    font-size: 15px;
+  }
+  .tools {
+    gap: 12px;
+  }
+  .hero {
+    height: 220px;
+    background-position: 43% 50%;
+  }
+  .hero-copy {
+    padding-top: 32px;
+  }
+  .hero h1 {
+    font-size: 31px;
+  }
+  .popular > span {
+    display: none;
+  }
+  .popular {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .field.date,
+  .field.qty {
+    padding-left: 12px;
+  }
+  .val {
+    font-size: 19px;
+  }
+  .val small {
+    font-size: 13px;
+  }
+  .val svg {
+    display: none;
+  }
+  .label {
+    font-size: 13px;
+  }
+  .search-wrap {
+    margin-top: -48px;
+  }
+  #search-box {
+    padding: 20px;
+    grid-template-columns:
+      minmax(0, 1fr) 34px minmax(0, 1fr) minmax(0, 1.16fr)
+      minmax(0, 0.76fr) minmax(116px, 0.88fr);
+    column-gap: 7px;
+    border-radius: 14px;
+  }
+  .primary.search-btn {
+    font-size: 16px;
+    padding: 0 12px;
+    min-height: 48px;
+  }
+  .swap {
+    width: 34px;
+    height: 34px;
+  }
+  .grid-trip {
+    gap: 5px;
+    grid-template-columns:
+      minmax(110px, 1.4fr) repeat(3, minmax(65px, 1fr))
+      minmax(76px, 1fr) minmax(60px, 0.85fr) 73px;
+  }
+  .trip-line {
+    min-height: 82px;
+  }
+  .grid-trip > :last-child {
+    width: 73px;
+  }
+  .table-header,
+  .seats,
+  .sorting {
+    font-size: 13px;
+  }
+  .seats {
+    gap: 3px;
+  }
+  .train-code strong {
+    font-size: 17px;
+  }
+  .train-code em {
+    font-size: 10px;
+  }
+  .train-code > span,
+  .time > span,
+  .way {
+    font-size: 12px;
+  }
+  .time strong {
+    font-size: 22px;
+  }
+  .price {
+    font-size: 20px;
+  }
+  .price small {
+    font-size: 13px;
+  }
+  .result-title {
+    margin: 24px 0 15px;
+  }
+  .result-title h2 {
+    font-size: 20px;
+  }
+  .sorting {
+    gap: 16px;
+  }
+  .summary .route-title {
+    margin-left: 10px;
+    gap: 6px;
+  }
+  .record {
+    padding: 20px;
+  }
+  .summary {
+    gap: 8px;
+    grid-template-columns: 2fr 1fr 0.8fr auto;
+  }
+  .summary small {
+    font-size: 12px;
+  }
+  .summary b,
+  .summary .route-title {
+    font-size: 16px;
+  }
+  .record-tools {
+    padding: 16px 20px;
+  }
+  .tabs {
+    gap: 16px;
+  }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .bar {
+    height: 62px;
+  }
+  .hero {
+    height: 186px;
+  }
+  .hero-copy {
+    padding-top: 25px;
+  }
+  .hero h1 {
+    font-size: clamp(31px, 3vw, 43px);
+  }
+  .popular {
+    margin-top: 11px;
+  }
+  #search-box {
+    padding-block: 13px;
+  }
+  .result-title {
+    margin: 18px 0 11px;
+  }
+  .table-header {
+    height: 38px;
+  }
+  .trip-line {
+    min-height: 75px;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: 92%;
+  }
+  .bar {
+    height: 100px;
+    flex-wrap: wrap;
+    align-content: space-between;
+    padding-top: 10px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 36px;
+    height: 32px;
+  }
+  nav {
+    margin: 0;
+    order: 3;
+    height: 47px;
+    gap: 32px;
+    width: 100%;
+  }
+  .tools {
+    font-size: 13px;
+    gap: 11px;
+  }
+  .user span:not(.avatar),
+  .user > .ico {
+    display: none;
+  }
+  .hero {
+    height: 192px;
+    background-size: auto 205px;
+    background-position: 53% center;
+  }
+  .hero:before {
+    background: linear-gradient(90deg, #dbf0ffbf, transparent 52%);
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+  .hero-copy {
+    padding-top: 27px;
+  }
+  .popular {
+    margin-top: 10px;
+  }
+  .popular button:not(:first-of-type) {
+    display: none;
+  }
+  .search-wrap {
+    margin-top: -43px;
+  }
+  #search-box {
+    position: relative;
+    grid-template-columns: 1fr 44px 1fr;
+    padding: 14px 18px 16px;
+    gap: 10px 0;
+  }
+  .field {
+    position: static;
+  }
+  .field > button {
+    position: relative;
+  }
+  .field.from,
+  .field.to {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .swap {
+    margin-bottom: 8px;
+  }
+  .field.to {
+    padding-left: 0;
+  }
+  .field.to .label,
+  .field.to .val,
+  .field.qty .val,
+  .field.qty .label {
+    justify-content: flex-end;
+  }
+  .label {
+    font-size: 12px;
+    margin-bottom: 3px;
+    gap: 5px;
+  }
+  .field.from .val,
+  .field.to .val {
+    font-size: 21px;
+  }
+  .field.date,
+  .field.qty {
+    padding: 0;
+    border: 0;
+  }
+  .field.date {
+    grid-column: 1/3;
+  }
+  .field.date .val,
+  .field.qty .val {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .field.qty .val svg,
+  .field.date .val svg {
+    display: inline-block;
+    margin-left: 0;
+  }
+  .primary.search-btn {
+    grid-column: 1/-1;
+    min-height: 42px;
+    margin-top: 3px;
+  }
+  .popover {
+    width: min(94%, 405px);
+    left: 3%;
+    top: 76px;
+    padding: 14px;
+  }
+  .date-pop,
+  .qty-pop {
+    top: 138px;
+  }
+  .qty-pop {
+    left: auto;
+    right: 3%;
+    max-width: 260px;
+  }
+  .to-pop {
+    left: auto;
+    right: 3%;
+  }
+  .result-title {
+    display: block;
+    margin: 18px 0 12px;
+  }
+  .result-title h2 {
+    justify-content: space-between;
+    font-size: 19px;
+  }
+  .total {
+    font-size: 13px;
+  }
+  .sorting {
+    margin-top: 11px;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+  .sorting .check {
+    margin-right: auto;
+    order: 3;
+    margin-right: 0;
+    margin-left: auto;
+  }
+  .sorting .vertical,
+  .train-code > span,
+  .table-header {
+    display: none;
+  }
+  .train-table {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: grid;
+    gap: 10px;
+  }
+  .train-row {
+    border-radius: 14px;
+    background: white;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .trip-line {
+    grid-template-columns: 1fr 1fr 1fr auto;
+    grid-template-rows: auto auto;
+    min-height: 0;
+    padding: 13px 15px 16px;
+    gap: 13px 8px;
+  }
+  .train-code {
+    grid-row: 1;
+    grid-column: 1/3;
+  }
+  .seats {
+    grid-row: 1;
+    grid-column: 3;
+    justify-content: flex-end;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .time {
+    grid-row: 2;
+    text-align: left;
+  }
+  .time:nth-child(4) {
+    text-align: right;
+  }
+  .way {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .time strong {
+    font-size: 22px;
+  }
+  .time > span {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .trip-line > .price {
+    grid-column: 4;
+    grid-row: 1;
+    text-align: right;
+  }
+  .trip-line > .buy {
+    grid-column: 4;
+    grid-row: 2;
+    padding: 0 8px;
+    min-height: 34px;
+    width: 70px;
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .train-code em {
+    font-size: 11px;
+  }
+  .train-code strong {
+    font-size: 18px;
+  }
+  .track {
+    padding: 14px;
+  }
+  .stop {
+    min-width: 75px;
+  }
+  .foot {
+    font-size: 11px;
+    padding: 17px 0;
+  }
+  .foot svg {
+    width: 14px;
+  }
+  .foot > div {
+    gap: 4px;
+  }
+  .small-hero {
+    height: 168px;
+    background-size: auto 176px;
+    background-position: 48% center;
+  }
+  .small-hero .wrap {
+    padding-top: 23px;
+  }
+  .small-hero h1 {
+    font-size: 25px;
+  }
+  .small-hero p {
+    font-size: 12px;
+    max-width: 58%;
+    line-height: 1.7;
+  }
+  .records {
+    margin-top: -30px;
+  }
+  .stats {
+    flex-wrap: wrap;
+    padding: 16px 4px;
+    gap: 14px 0;
+    margin-bottom: 14px;
+  }
+  .stats strong {
+    font-size: 17px;
+  }
+  .stats span {
+    font-size: 12px;
+  }
+  .stats button {
+    flex: none;
+    width: calc(100% - 30px);
+    margin: 0 15px;
+    min-height: 35px;
+    font-size: 14px;
+  }
+  .record-tools {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+    padding: 14px 16px 0;
+  }
+  .tabs {
+    font-size: 13px;
+    gap: 13px;
+  }
+  .record {
+    padding: 14px;
+  }
+  .topline {
+    font-size: 12px;
+    padding-bottom: 10px;
+  }
+  .status {
+    font-size: 12px;
+  }
+  .summary {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding-top: 12px;
+  }
+  .record-trip {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .summary .contact {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 13px;
+  }
+  .summary small {
+    margin-top: 3px;
+  }
+  .summary .price {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 18px;
+    text-align: right;
+  }
+  .summary button {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 0 12px;
+  }
+  .dialog-head {
+    padding: 17px;
+  }
+  .dialog-body {
+    padding: 0 17px 20px;
+  }
+  .dialog-head h2 {
+    font-size: 19px;
+  }
+  .btns button {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .rail-steps span {
+    font-size: 12px;
+  }
+  .demo-waits > div {
+    font-size: 12px;
+  }
+  .tour .stats strong {
+    font-size: 16px;
+  }
+  .demo-route {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .demo-route small {
+    font-size: 12px;
+  }
+  .mobile input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 430px) {
+  .hero {
+    height: 157px;
+    background-size: auto 159px;
+    background-position: 47% center;
+  }
+  .hero-copy {
+    padding-top: 20px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+  .popular {
+    font-size: 11px;
+  }
+  .search-wrap {
+    margin-top: -34px;
+  }
+  .wrap {
+    width: 93%;
+  }
+  .trip-line {
+    padding-inline: 12px;
+    gap: 10px 6px;
+  }
+  .way span:last-child {
+    font-size: 11px;
+  }
+  .time strong {
+    font-size: 20px;
+  }
+  .seats .dot {
+    display: none;
+  }
+  .trip-line > .buy {
+    width: 63px;
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .summary b,
+  .summary .route-title {
+    font-size: 14px;
+  }
+  .summary .route-title {
+    gap: 4px;
+    margin-left: 7px;
+  }
+  .route-title svg {
+    width: 20px;
+  }
+  .topline {
+    font-size: 11px;
+  }
+  .rail-steps span {
+    font-size: 11px;
+  }
+  .sorting {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap bar">
+        <a href="#search" class="brand" aria-label="云途高铁首页"
+          ><svg
+            width="49"
+            height="39"
+            viewBox="0 0 62 46"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              fill="#1767ed"
+              d="M13 4h13c9 0 16 6 23 14L59 29c4 5 2 9-6 9H22L8 45l8-12h34l-4-4H1l5-7h34l-4-4H8l4-6h17c-4-3-9-4-18-4z"
+            />
+            <path d="M3 33h10l-4 5H0z" fill="#42bdfd" /></svg
+          >云途高铁</a
+        >
+        <nav id="nav">
+          <a href="#search">车票预订</a><a href="#orders">我的订单</a
+          ><a href="#waiting">候补中心</a>
+        </nav>
+        <div class="tools">
+          <button class="replay" data-action="demo">
+            <i data-ico="play"></i>候补演示</button
+          ><span class="vertical"></span
+          ><button class="user" data-action="profile">
+            <span class="avatar"><i data-ico="user"></i></span
+            ><span>体验旅客</span><i data-ico="down"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="page">
+      <noscript>请用开启 JavaScript 的浏览器打开本页面。</noscript>
+    </main>
+    <footer class="wrap foot">
+      <div>
+        <i data-ico="shield"></i>本地模拟购票，车次、票价及余票仅供课程演示
+      </div>
+      <button data-action="help">使用说明</button>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>
+// Generated by build.py: sample timetable + C FIFO engine.
+const routes = [{"number": "G6154", "stops": [["广州南", 995], ["韶关", 1045], ["郴州西", 1078], ["衡阳东", 1113], ["长沙南", 1153]], "capacity": [46, 32, 28, 2]}, {"number": "G1116", "stops": [["广州南", 1034], ["韶关", 1082], ["郴州西", 1115], ["衡阳东", 1166], ["株洲西", 1195], ["长沙南", 1212], ["岳阳东", 1253], ["咸宁北", 1285], ["武汉", 1312]], "capacity": [52, 41, 35, 29, 31, 28, 26, 24]}, {"number": "G6211", "stops": [["广州南", 527], ["南沙北", 540], ["光明城", 563], ["深圳北", 577]], "capacity": [58, 4, 37]}, {"number": "G6020", "stops": [["广州南", 1143], ["清远", 1165], ["郴州西", 1222], ["衡阳东", 1255], ["株洲西", 1288], ["长沙南", 1317]], "capacity": [49, 36, 31, 38, 35]}, {"number": "G9606", "stops": [["广州南", 863], ["郴州西", 944], ["衡阳东", 982], ["长沙南", 1023]], "capacity": [55, 42, 36]}, {"number": "G6539", "stops": [["广州南", 637], ["虎门", 654], ["深圳北", 673], ["福田", 684], ["香港西九龙", 700]], "capacity": [61, 47, 40, 33]}, {"number": "G6581", "stops": [["广州南", 579], ["深圳北", 609], ["福田", 623], ["香港西九龙", 639]], "capacity": [64, 50, 3]}, {"number": "D4870", "stops": [["广州南", 934], ["佛山西", 953], ["云浮东", 992], ["平南南", 1047], ["桂平", 1063], ["宾阳", 1099], ["南宁东", 1129]], "capacity": [3, 41, 34, 28, 26, 24]}, {"number": "C6755", "stops": [["广州南", 712], ["虎门", 729], ["深圳北", 749], ["深圳坪山", 772], ["鲘门", 805], ["普宁", 844], ["潮阳", 857], ["潮汕", 871], ["潮安", 886], ["汕头", 902]], "capacity": [47, 38, 35, 32, 30, 28, 25, 24, 22]}, {"number": "G6153", "stops": [["长沙南", 810], ["衡山西", 836], ["衡阳东", 851], ["郴州西", 883], ["韶关", 916], ["清远", 951], ["广州南", 977]], "capacity": [48, 42, 36, 34, 2, 30]}];
+const wasm64 = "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AA8CAADljZfmspnljJcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAIAAOWFieaYjuWfjgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzAgAA5rex5Zyz5YyXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAAAAqAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADcAAAAqAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAADIAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAADIAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARDQ4NzAAAAAAAAAAAAAAAAcAAADlub/lt57ljZcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApgMAAOS9m+WxseilvwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC5AwAA5LqR5rWu5LicAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOADAADlubPljZfljZcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFwQAAOahguW5swAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnBAAA5a6+6ZizAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEsEAADljZflroHkuJwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAApAAAAIgAAABwAAAAaAAAAGAAAAAAAAAAAAAAAAAAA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AAAAAADRAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAACoAAAAkAAAAIgAAAAIAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAACoAAAAkAAAAIgAAAAIAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEDAAARAwAAEAAAAAAAAAACAwAAEgMAABAAAAAAAAAAAwMAABMDAAAQAAAAAAAAAAQDAAAUAwAAEAAAAAAAAAAFAwAAFQMAABAAAAAAAAAABgMAABYDAAAQAAAAAAAAAAcDAAAXAwAAEAAAAAAAAAAIAwAAGAMAABAAAAAAAAAACQMAABkDAAAQAAAAAAAAAAoDAAAaAwAAEAAAAAAAAAALAwAAGwMAABAAAAAAAAAADAMAABwDAAAQAAAAAAAAAA0DAAAdAwAAEAAAAAAAAAAOAwAAHgMAABAAAAAAAAAADwMAAB8DAAAQAAAAAAAAAAADEAAQAxAAEAAAAAAAAAABAxAAEQMQABAAAAAAAAAAAgMQABIDEAAQAAAAAAAAAAMDEAATAxAAEAAAAAAAAAAEAxAAFAMQABAAAAAAAAAABQMQABUDEAAQAAAAAAAAAAYDEAAWAxAAEAAAAAAAAAAHAxAAFwMQABAAAAAAAAAACAMQABgDEAAQAAAAAAAAAAkDEAAZAxAAEAAAAAAAAAAKAxAAGgMQABAAAAAAAAAACwMQABsDEAAQAAAAAAAAAAwDEAAcAxAAEAAAAAAAAAANAxAAHQMQABAAAAAAAAAADgMQAB4DEAAQAAAAAAAAAA8DEAAfAxAAEAAAAAAAAAAAAyAAEAMgABAAAAAAAAAAAQMgABEDIAAQAAAAAAAAAAIDIAASAyAAEAAAAAAAAAADAyAAEwMgABAAAAAAAAAABAMgABQDIAAQAAAAAAAAAAUDIAAVAyAAEAAAAAAAAAAGAyAAFgMgABAAAAAAAAAABwMgABcDIAAQAAAAAAAAAAgDIAAYAyAAEAAAAAAAAAAJAyAAGQMgABAAAAAAAAAACgMgABoDIAAQAAAAAAAAAAsDIAAbAyAAEAAAAAAAAAAMAyAAHAMgABAAAAAAAAAADQMgAB0DIAAQAAAAAAAAAA4DIAAeAyAAEAAAAAAAAAAPAyAAHwMgABAAAAAAAAAAAAMwABADMAAQAAAAAAAAAAEDMAARAzAAEAAAAAAAAAACAzAAEgMwABAAAAAAAAAAAwMwABMDMAAQAAAAAAAAAAQDMAAUAzAAEAAAAAAAAAAFAzAAFQMwABAAAAAAAAAABgMwABYDMAAQAAAAAAAAAAcDMAAXAzAAEAAAAAAAAAAIAzAAGAMwABAAAAAAAAAACQMwABkDMAAQAAAAAAAAAAoDMAAaAzAAEAAAAAAAAAALAzAAGwMwABAAAAAAAAAADAMwABwDMAAQAAAAAAAAAA0DMAAdAzAAEAAAAAAAAAAOAzAAHgMwABAAAAAAAAAADwMwAB8DMAAQAAAAAAAAAAADQAAQA0AAEAAAAA";
+</script>
+    <script>
+/* 各日期分别实例化相同的 C 引擎。JS 保留展示快照，排队、扣票、转单判定由 C 完成。 */
+const wasmBytes = Uint8Array.from(atob(wasm64), (c) => c.charCodeAt(0));
+const railModule = new WebAssembly.Module(wasmBytes);
+const errors = [
+  "成功",
+  "接口尚未接入",
+  "张数超过区间容量或输入有误",
+  "未找到对应车次或记录",
+  "余票不足",
+  "当前仍有足够余票，请直接预订",
+  "订单已退票",
+  "读写出错",
+  "内存不足",
+  "当日订单或候补名额已达上限",
+];
+function checkResult(code) {
+  if (code < 0) throw new Error(errors[-code] || "操作失败，请重试");
+  return code;
+}
+function makeEngine() {
+  let engine;
+  const imports = {
+    wasi_snapshot_preview1: {
+      random_get(ptr, len) {
+        crypto.getRandomValues(new Uint8Array(engine.memory.buffer, ptr, len));
+        return 0;
+      },
+    },
+  };
+  engine = new WebAssembly.Instance(railModule, imports).exports;
+  engine._initialize();
+  return engine;
+}
+function tripInfo(t, a, b) {
+  const train = routes[t];
+  if (
+    !train ||
+    !Number.isInteger(a) ||
+    !Number.isInteger(b) ||
+    a < 0 ||
+    a >= b ||
+    b >= train.stops.length
+  )
+    throw new Error("请选择正确的乘车区间");
+  const [from, start] = train.stops[a],
+    [to, end] = train.stops[b];
+  const minutes = end - start;
+  // 仅用于界面演示，不是铁路真实票价。
+  const price =
+    Math.round(minutes * (train.number.startsWith("G") ? 1.96 : 1.45) * 2) / 2;
+  return {
+    t,
+    a,
+    b,
+    from,
+    to,
+    start,
+    end,
+    minutes,
+    price,
+    number: train.number,
+    capacity: Math.min(...train.capacity.slice(a, b)),
+  };
+}
+function findTrips(from, to) {
+  const result = [];
+  routes.forEach(({ stops }, t) => {
+    const a = stops.findIndex((x) => x[0] === from),
+      b = stops.findIndex((x) => x[0] === to);
+    if (a >= 0 && a < b) result.push(tripInfo(t, a, b));
+  });
+  return result;
+}
+class RailSession {
+  constructor() {
+    this.days = new Map();
+    this.orders = [];
+    this.waits = [];
+    this.history = [];
+  }
+  day(date) {
+    if (!this.days.has(date)) this.days.set(date, makeEngine());
+    return this.days.get(date);
+  }
+  seats(date, trip) {
+    return (
+      this.days.get(date)?.remaining(trip.t, trip.a, trip.b) ?? trip.capacity
+    );
+  }
+  results(date, from, to, sort = "start") {
+    const rows = findTrips(from, to);
+    rows.forEach((r) => {
+      r.left = this.seats(date, r);
+    });
+    return rows.sort(
+      (x, y) => x[sort] - y[sort] || x.number.localeCompare(y.number),
+    );
+  }
+  stats() {
+    const total = this.waits.length;
+    const converted = this.waits.filter((w) => w.state === "converted").length;
+    const pending = this.waits.filter((w) => w.state === "pending").length;
+    return {
+      total,
+      converted,
+      pending,
+      cancelled: total - pending - converted,
+      rate: total ? `${+((100 * converted) / total).toFixed(2)}%` : "—",
+    };
+  }
+  buy(date, t, a, b, qty, phone, wait = false) {
+    const trip = tripInfo(t, a, b);
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !/^\d{11}$/.test(phone) ||
+      !Number.isInteger(qty) ||
+      qty < 1 ||
+      qty > 9999
+    )
+      throw new Error("请检查日期、张数与 11 位手机号");
+    const engine = this.day(date);
+    new Uint8Array(engine.memory.buffer, engine.phone_buffer(), 12).set(
+      new TextEncoder().encode(phone + "\0"),
+    );
+    const cid = checkResult(engine.reserve(t, a, b, qty, wait ? 1 : 0));
+    const list = wait ? this.waits : this.orders;
+    const item = {
+      id: list.length + 1,
+      cid,
+      trip,
+      date,
+      qty,
+      phone,
+      state: wait ? "pending" : "active",
+    };
+    list.push(item);
+    this.history.push(["buy", date, t, a, b, qty, phone, wait]);
+    return item;
+  }
+  release(id, cancel = false) {
+    const item = (cancel ? this.waits : this.orders)[id - 1];
+    if (!item || item.state !== (cancel ? "pending" : "active"))
+      throw new Error("该记录已处理");
+    const engine = this.day(item.date);
+    const completed = checkResult(engine.release(item.cid, cancel ? 1 : 0));
+    item.state = cancel ? "cancelled" : "refunded";
+    // C 保证严格 FIFO。根据实际出队数把同一天的队首映射到新订单号。
+    const converted = this.waits
+      .filter((w) => w.date === item.date && w.state === "pending")
+      .slice(0, completed);
+    converted.forEach((w, i) => {
+      w.state = "converted";
+      w.orderId = this.orders.length + 1;
+      this.orders.push({
+        id: w.orderId,
+        cid: engine.last_order() - completed + i + 1,
+        trip: w.trip,
+        date: w.date,
+        qty: w.qty,
+        phone: w.phone,
+        state: "active",
+        waitId: w.id,
+      });
+    });
+    this.history.push(["release", id, cancel]);
+    return {
+      converted,
+      error:
+        errors[engine.last_error()] && engine.last_error()
+          ? errors[engine.last_error()]
+          : "",
+    };
+  }
+  static restore(events) {
+    const session = new RailSession();
+    for (const [name, ...args] of events) {
+      if (name === "buy") session.buy(...args);
+      else if (name === "release") session.release(...args);
+      else throw new Error("记录无效");
+    }
+    return session;
+  }
+}
+</script>
+    <script>
+"use strict";
+const $ = (q, p = document) => p.querySelector(q);
+const page = $("#page"),
+  modal = $("#modal");
+const icons = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/>',
+  pin: '<path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  right: '<path d="m9 6 6 6-6 6"/>',
+  left: '<path d="m15 6-6 6 6 6"/>',
+  date: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4m-9 7h2m4 0h2m-8 3h2"/>',
+  swap: '<path d="M3 8h17l-4.5-4.5M21 16H4l4.5 4.5"/>',
+  search: '<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.5 5.5"/>',
+  ticket:
+    '<path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 1 0 0 4v3q0 2-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 1 0 0-4Z"/><path d="M15 5v2m0 4v2m0 4v2"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  play: '<circle cx="12" cy="12" r="9.25"/><path fill="currentColor" stroke="none" d="m10 7.5 6.5 4.5-6.5 4.5z"/>',
+  bolt: '<path d="M14 2 4 14h7l-1 8 10-13h-7Z"/>',
+  shield:
+    '<path d="M12 2q5 3 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/>',
+  train:
+    '<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M8 14.5h1m6 0h1M8 18l-3 3m11-3 3 3M10 6h4"/>',
+  close: '<path d="M5 5l14 14M19 5 5 19"/>',
+  check: '<path d="m4 12 5 5 11-11"/>',
+  up: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
+  arrow: '<path d="M2 13h20l-5-5"/>',
+  plus: '<path d="M4 12h16M12 4v16"/>',
+  minus: '<path d="M4 12h16"/>',
+  info: '<circle cx="12" cy="12" r="9.2"/><path d="M12 11v5m0-9v.5"/>',
+  phone:
+    '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  reset: '<path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 7"/>',
+  queue: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+  hot: '<path d="M12 22c-8 0-10-8-5-13 0 2 1 3 2 3 3-3 4-6 3-10 7 5 10 12 6 17-1 2-4 3-6 3Z"/>',
+};
+const icon = (name, size = 18) =>
+  `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+document
+  .querySelectorAll("[data-ico]")
+  .forEach(
+    (e) =>
+      (e.outerHTML = icon(e.dataset.ico, e.dataset.ico === "down" ? 14 : 19)),
+  );
+const pad = (n) => String(n).padStart(2, "0");
+
+const clock = (n) => `${pad(Math.floor(n / 60))}:${pad(n % 60)}`;
+const duration = (n) =>
+  `${n >= 60 ? Math.floor(n / 60) + "时" : ""}${n % 60 ? pad(n % 60) + "分" : ""}`;
+const money = (n) =>
+  `<small>¥</small>${Math.floor(n)}${n % 1 ? "<small>.5</small>" : ""}`;
+const dateKey = (d) =>
+  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const asDate = (s) => new Date(s + "T12:00:00");
+const pretty = (d) => `${+d.slice(5, 7)}月${+d.slice(8)}日`;
+const weekday = (d) => "周" + "日一二三四五六"[asDate(d).getDay()];
+const safe = (v) =>
+  String(v).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const dates = Array.from({ length: 15 }, (_, i) => {
+  const d = new Date();
+  d.setDate(d.getDate() + i);
+  return dateKey(d);
+});
+const stations = [...new Set(routes.flatMap((t) => t.stops.map((x) => x[0])))];
+const popular = [
+  ["广州南", "长沙南"],
+  ["广州南", "深圳北"],
+  ["韶关", "郴州西"],
+];
+const sampleMobile = "13800000001";
+let query = { from: "广州南", to: "长沙南", date: dates[1], qty: 2 },
+  draft = { ...query };
+let rail = new RailSession(),
+  sort = "start",
+  descending = false,
+  availableOnly = false,
+  expanded = -1;
+let activeTab = "all",
+  filter = "",
+  selected = null,
+  stepQty = 1,
+  tipTimer,
+  actionTarget = null,
+  tour = null,
+  orderToShow = null;
+const memoryKey = "yuntu:session:1";
+try {
+  const data = JSON.parse(sessionStorage.getItem(memoryKey));
+  if (data?.day === dates[0]) {
+    rail = RailSession.restore(data.events);
+    if (
+      stations.includes(data.q.from) &&
+      stations.includes(data.q.to) &&
+      dates.includes(data.q.date) &&
+      Number.isInteger(data.q.qty) &&
+      data.q.qty > 0 &&
+      data.q.qty <= 9999
+    )
+      query = { ...data.q };
+    draft = { ...query };
+  }
+} catch {
+  /* 文件浏览器禁用存储时仍可在页面内独立运行。 */
+}
+function save() {
+  try {
+    sessionStorage.setItem(
+      memoryKey,
+      JSON.stringify({ day: dates[0], q: query, events: rail.history }),
+    );
+  } catch {
+    /* 内存会话仍有效 */
+  }
+}
+function toast(text) {
+  const t = $("#toast");
+  t.textContent = text;
+  t.classList.add("visible");
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => t.classList.remove("visible"), 2600);
+}
+const screenName = () =>
+  ["orders", "waiting"].includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "search";
+const routeTitle = (a, b) =>
+  `<span class="route-title">${a}${icon("arrow", 26)}${b}</span>`;
+const mask = (v) => `${v.slice(0, 3)} **** ${v.slice(-4)}`;
+function go(name) {
+  closeDialog();
+  activeTab = "all";
+  filter = "";
+  if (screenName() === name) render();
+  else location.hash = name;
+}
+function render() {
+  const name = screenName();
+  document.querySelectorAll("#nav a").forEach((a) => {
+    a.classList.toggle("current", a.hash === "#" + name);
+    if (a.hash === "#" + name) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  document.title = `${$("#nav .current").textContent} · 云途高铁`;
+  if (name === "search") showSearch();
+  else showRecords();
+}
+window.addEventListener("hashchange", () => {
+  closeDialog();
+  activeTab = "all";
+  filter = screenName() === "orders" && orderToShow ? orderToShow : "";
+  orderToShow = null;
+  render();
+  window.scrollTo(0, 0);
+});
+function field(key, label, ico, value, extra = "") {
+  return `<div class="field ${key}"><button data-action="picker" data-key="${key}" aria-label="${label} ${value}" aria-expanded="false"><span class="label">${icon(ico, 16)}${label}</span><span class="val">${value}${extra}</span></button></div>`;
+}
+function showSearch() {
+  draft = { ...query };
+  page.innerHTML = `<section class="hero"><div class="wrap"><div class="hero-copy"><h1>下一站，去哪里？</h1>
+    <div class="popular"><span>热门路线</span>${popular.map(([a, b], i) => `<button data-action="quick" data-i="${i}">${a}${icon("arrow", 16)}${b}</button>`).join("")}</div></div></div></section>
+    <div class="wrap search-wrap"><section id="search-box" aria-label="车票查询"></section>
+    <section id="results" aria-label="查询结果"></section></div>`;
+  showFields();
+  showResults();
+}
+function showFields() {
+  $("#search-box").innerHTML =
+    field("from", "出发地", "pin", draft.from) +
+    `<button class="swap" data-action="swap" aria-label="交换出发地与目的地" title="交换出发地与目的地">${icon("swap", 21)}</button>` +
+    field("to", "目的地", "pin", draft.to) +
+    field(
+      "date",
+      "出发日期",
+      "date",
+      pretty(draft.date),
+      `<small>${weekday(draft.date)}</small>${icon("down", 15)}`,
+    ) +
+    field("qty", "购票数量", "ticket", `${draft.qty} 张`, icon("down", 15)) +
+    `<button class="primary search-btn" data-action="search">${icon("search", 21)}查询车票</button>`;
+}
+function closePicker() {
+  $(".popover")?.remove();
+  const b = $('[data-key][aria-expanded="true"]');
+  if (b) b.setAttribute("aria-expanded", "false");
+}
+function openPicker(btn) {
+  const open = btn.getAttribute("aria-expanded") === "true";
+  closePicker();
+  if (open) return;
+  const key = btn.dataset.key;
+  btn.setAttribute("aria-expanded", "true");
+  const panel = document.createElement("div");
+  panel.className = `popover ${key}-pop`;
+  panel.dataset.key = key;
+  if (key === "date") {
+    panel.innerHTML = `<strong>选择出发日期</strong><div class="dates">${dates.map((d, i) => `<button class="${d === draft.date ? "picked" : ""}" data-action="pick" data-value="${d}">${i < 2 ? ["今天", "明天"][i] : weekday(d)}<b>${+d.slice(5, 7)}/${d.slice(-2)}</b></button>`).join("")}</div>`;
+  } else if (key === "qty") {
+    panel.innerHTML = `<strong>购票数量</strong><div class="stepper"><button data-action="adjust" data-delta="-1" aria-label="减少一张">${icon("minus")}</button><input type="text" inputmode="numeric" maxlength="4" aria-label="车票张数" value="${draft.qty}" id="qty-input"><button data-action="adjust" data-delta="1" aria-label="增加一张">${icon("plus")}</button></div><div class="choices">${[1, 2, 3, 4, 5, 6].map((i) => `<button data-action="pick" data-value="${i}" class="${i === draft.qty ? "picked" : ""}">${i}</button>`).join("")}</div><button class="primary wide" data-action="qty-ok">确定</button>`;
+  } else {
+    panel.innerHTML = `<label class="find">${icon("search")}<input id="station-input" placeholder="输入车站名，如广州南" autocomplete="off" aria-label="搜索车站"></label><div class="locations"></div>`;
+    const source =
+      key === "from"
+        ? stations
+        : stations.filter(
+            (s) => s !== draft.from && findTrips(draft.from, s).length,
+          );
+    const all = [...new Set([...source, ...stations])];
+    const update = () => {
+      const search = $("#station-input", panel).value.trim();
+      const matched = all.filter((x) => x.includes(search));
+      $(".locations", panel).innerHTML = matched.length
+        ? `${!search && key === "to" && source.length ? '<div class="note">优先显示从' + draft.from + "可直达的车站</div>" : ""}<div class="grid-stations">${matched.map((st) => `<button class="${draft[key] === st ? "picked" : ""}" data-action="pick" data-value="${st}">${st}</button>`).join("")}</div>`
+        : '<div class="note">未找到该站，请换个站名</div>';
+    };
+    update();
+    $("#station-input", panel).oninput = update;
+  }
+  btn.parentElement.append(panel);
+  const edit = $("input", panel);
+  if (edit) {
+    edit.focus({ preventScroll: true });
+    edit.select();
+  }
+}
+function executeSearch() {
+  const qtyInput = $("#qty-input");
+  if (qtyInput) {
+    if (!/^[0-9]{1,4}$/.test(qtyInput.value) || +qtyInput.value < 1)
+      return toast("请输入有效张数");
+    draft.qty = +qtyInput.value;
+    showFields();
+  }
+  closePicker();
+  if (draft.from === draft.to) {
+    toast("出发地和目的地不能相同");
+    return;
+  }
+  query = { ...draft };
+  expanded = -1;
+  availableOnly = false;
+  save();
+  showResults();
+  const r = $("#results");
+  r.classList.remove("fresh");
+  void r.offsetWidth;
+  r.classList.add("fresh");
+}
+function sortButton(key, title) {
+  const active = key === sort;
+  return `<button class="${active ? "sort-on" : ""}" data-action="sort" data-sort="${key}" aria-pressed="${active}">${title}<span class="sort-icon ${active && descending ? "desc" : ""}">${icon("up", 15)}</span></button>`;
+}
+function stationDetails(r) {
+  return `<div class="track">${routes[r.t].stops.map(([name, time], i) => `<div class="stop ${i >= r.a && i <= r.b ? "in" : ""} ${i === r.a || i === r.b ? "endpoint" : ""}"><span>${name}</span><i></i><time>${clock(time)}</time></div>`).join("")}</div>`;
+}
+function showResults() {
+  const { date, from, to, qty } = query;
+  let rows = rail.results(date, from, to, sort);
+  if (descending) rows.reverse();
+  const valid = rows.filter((r) => r.left >= qty);
+  const first = Math.min(...valid.map((r) => r.start)),
+    fast = Math.min(...valid.map((r) => r.minutes));
+  const allCount = rows.length;
+  if (availableOnly) rows = valid;
+  $("#results").innerHTML =
+    `<div class="result-title"><h2>${routeTitle(from, to)}<span class="total">共 <b>${rows.length}</b> 趟列车</span></h2>
+    <div class="sorting"><label class="check"><input type="checkbox" id="only" ${availableOnly ? "checked" : ""}>仅看有票</label><span class="vertical"></span>${sortButton("start", "出发时间")}${sortButton("minutes", "运行时长")}</div></div>
+    ${
+      rows.length
+        ? `<div class="train-table"><div class="grid-trip table-header"><span>车次</span><span>出发时间</span><span>历时</span><span>到达时间</span><span>区间余票</span><span>票价</span><span>操作</span></div>
+    ${rows
+      .map((r) => {
+        const noCapacity = r.capacity < qty,
+          wait = r.left < qty,
+          stops = r.b - r.a - 1;
+        return `<article class="train-row"><div class="grid-trip trip-line">
+        <div class="train-code"><div><strong>${r.number}</strong>${!wait && valid.length > 1 && r.start === first ? '<em class="early">最早出发</em>' : ""}${!wait && valid.length > 1 && r.minutes === fast ? '<em class="fast">用时最短</em>' : ""}</div><span>${icon("train", 15)}${r.number.startsWith("G") ? "高速动车" : r.number.startsWith("C") ? "城际动车" : "动车组"}</span></div>
+        <div class="time"><strong>${clock(r.start)}</strong><span>${from}</span></div>
+        <button class="way ${r.t === expanded ? "opened" : ""}" aria-label="${r.number} 经停站信息" aria-expanded="${r.t === expanded}" data-action="stops" data-t="${r.t}"><span>${duration(r.minutes)}</span><i class="route-line"></i><span>${stops ? `经停 ${stops} 站` : "直达"}${icon("down", 14)}</span></button>
+        <div class="time"><strong>${clock(r.end)}</strong><span>${to}</span></div>
+        <div class="seats ${r.left <= 5 ? "low" : ""} ${wait ? "short" : ""}"><span class="dot"></span>${!r.left ? "暂无余票" : `${r.left <= 5 ? "仅剩" : "余"} ${r.left} 张`}</div>
+        <div class="price">${money(r.price)}</div>
+        <button class="${wait ? "outline" : "primary"} buy" data-action="buy" data-t="${r.t}" aria-label="${noCapacity ? "容量不足" : wait ? "候补" : "预订"} ${r.number}">${noCapacity ? "调整张数" : wait ? "候补" : "预订"}</button>
+      </div>${r.t === expanded ? stationDetails(r) : ""}</article>`;
+      })
+      .join("")}</div>`
+        : empty(
+            "train",
+            allCount ? "暂无满足张数的余票" : "暂无直达车次",
+            allCount
+              ? "可查看全部车次，选择候补或减少购票张数。"
+              : "当前仅提供样例线路，请更换出发地或目的地。",
+            allCount ? "show-all" : "default",
+            allCount ? "查看全部车次" : "查询广州南至长沙南",
+          )
+    }`;
+  $("#only").onchange = (e) => {
+    availableOnly = e.target.checked;
+    showResults();
+  };
+}
+function empty(ico, title, subtitle, action, label) {
+  return `<div class="empty"><div>${icon(ico, 35)}</div><h3>${title}</h3><p>${subtitle}</p><button class="outline" data-action="${action}">${label}</button></div>`;
+}
+const labels = {
+  active: "已出票",
+  refunded: "已退票",
+  pending: "候补中",
+  converted: "已转单",
+  cancelled: "已取消",
+};
+const asRecord = (item, wait) =>
+  `${wait ? "H" : "T"}${item.date.replaceAll("-", "")}${String(item.id).padStart(4, "0")}`;
+function showRecords() {
+  const wait = screenName() === "waiting";
+  const stats = rail.stats();
+  const tabs = wait
+    ? ["all", "pending", "converted", "cancelled"]
+    : ["all", "active", "refunded"];
+  const records = wait ? rail.waits : rail.orders;
+  page.innerHTML = `<section class="small-hero"><div class="wrap"><h1>${wait ? "候补中心" : "我的订单"}</h1><p>${wait ? "同一乘车日按登记顺序处理，队首余票不足时后续申请继续等待。" : "管理当前演示中的车票，按手机号、订单号或车次查找。"}</p></div></section>
+    <div class="wrap records">${
+      wait
+        ? `<div class="stats">${[
+            ["累计登记", stats.total],
+            ["候补中", stats.pending],
+            ["已转单", stats.converted],
+            ["已取消", stats.cancelled],
+            ["转单率", stats.rate],
+          ]
+            .map(
+              ([label, num]) =>
+                `<div><span>${label}</span><strong>${num}</strong></div>`,
+            )
+            .join(
+              "",
+            )}<button data-action="demo" class="outline">${icon("play")}退票转单演示</button></div>`
+        : ""
+    }
+    <div class="records-card"><div class="record-tools"><div class="tabs">${tabs.map((k) => `<button class="${k === activeTab ? "selected" : ""}" data-action="tab" data-tab="${k}">${labels[k] || "全部"} <small>${k === "all" ? records.length : records.filter((r) => r.state === k).length}</small></button>`).join("")}</div>
+      <label class="find">${icon("search")}<input type="search" placeholder="手机号 / ${wait ? "候补号" : "订单号"} / 车次" aria-label="查找${wait ? "候补" : "订单"}" maxlength="24" value="${safe(filter)}" id="filter"></label></div>
+      <div id="entries"></div></div></div>`;
+  $("#filter").oninput = (e) => {
+    filter = e.target.value;
+    displayEntries();
+  };
+  displayEntries();
+}
+function displayEntries() {
+  const wait = screenName() === "waiting";
+  const items = wait ? rail.waits : rail.orders;
+  const value = filter.replace(/\s/g, "").toUpperCase();
+  const matches = items.filter(
+    (r) =>
+      (activeTab === "all" || r.state === activeTab) &&
+      [r.phone, r.trip.number, asRecord(r, wait)].some((x) =>
+        x.includes(value),
+      ),
+  );
+  if (!wait) matches.reverse();
+  $("#entries").innerHTML = matches.length
+    ? matches
+        .map((item) => {
+          const { state, trip: r, qty, phone, id, date } = item;
+          const pos =
+            wait && state === "pending"
+              ? rail.waits.filter(
+                  (w) => w.date === date && w.id <= id && w.state === "pending",
+                ).length
+              : 0;
+          return `<article class="record"><div class="topline"><span>${wait ? "候补" : "订单"}号：${asRecord(item, wait)}</span><span class="status ${state}">${labels[state]}${pos ? " · 当日第 " + pos + " 位" : ""}</span></div>
+      <div class="summary"><div class="record-trip"><b>${r.number}</b>${routeTitle(r.from, r.to)}<small>${date} ${weekday(date)}　${clock(r.start)} – ${clock(r.end)}</small></div>
+      <div class="contact">${mask(phone)}<small>${qty} 张${item.waitId ? " · 候补转单" : ""}</small></div>
+      <div class="price">${money(qty * r.price)}</div>
+      ${["active", "pending"].includes(state) ? `<button class="outline" data-action="release" data-id="${id}">${wait ? "取消候补" : "办理退票"}</button>` : state === "converted" ? `<button class="outline" data-action="related" data-id="${item.orderId}">查看订单</button>` : `<button class="outline" data-action="again" data-id="${id}">再次查询</button>`}</div></article>`;
+        })
+        .join("")
+    : items.length
+      ? empty(
+          "search",
+          "没有匹配的记录",
+          "请切换状态或检查输入的号码。",
+          "clear",
+          "显示全部",
+        )
+      : empty(
+          wait ? "clock" : "ticket",
+          wait ? "还没有候补记录" : "还没有车票订单",
+          wait
+            ? "余票不够时可以直接登记候补，也可先体验转单演示。"
+            : "查询车次，选择适合的出发时间。",
+          wait ? "demo" : "home",
+          wait ? "体验候补演示" : "查询车票",
+        );
+}
+function dialog(title, html, cls = "") {
+  closePicker();
+  modal.className = cls;
+  modal.innerHTML = `<div class="dialog-head"><h2 id="dialog-title">${title}</h2><button aria-label="关闭" data-action="close">${icon("close", 21)}</button></div><div class="dialog-body">${html}</div>`;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+function closeDialog() {
+  if (modal.open) modal.close();
+}
+modal.addEventListener("click", (e) => {
+  if (e.target !== modal) return;
+  const r = modal.getBoundingClientRect();
+  if (
+    e.clientX < r.left ||
+    e.clientX > r.right ||
+    e.clientY < r.top ||
+    e.clientY > r.bottom
+  )
+    closeDialog();
+});
+function stub(r, date) {
+  return `<div class="stub"><div><b>${icon("train")} ${r.number}</b><span>${date} ${weekday(date)}</span></div><div class="journey"><div><strong>${clock(r.start)}</strong>${r.from}</div><div class="via">${duration(r.minutes)}<i class="route-line"></i></div><div><strong>${clock(r.end)}</strong>${r.to}</div></div></div>`;
+}
+function booking(t) {
+  const r = rail
+    .results(query.date, query.from, query.to)
+    .find((x) => x.t === t);
+  selected = r;
+  stepQty = query.qty;
+  dialog(
+    "预订车票",
+    `${stub(r, query.date)}<form id="order-form" novalidate><div class="form-line"><div>购票数量 <span class="subtle">余 ${r.left} 张</span></div>
+   <div class="stepper"><button type="button" data-action="adjust" data-delta="-1" aria-label="减少购票数">${icon("minus")}</button><input type="text" id="book-qty" inputmode="numeric" maxlength="4" value="${stepQty}" aria-label="购票数量"><button type="button" data-action="adjust" data-delta="1" aria-label="增加购票数">${icon("plus")}</button></div></div>
+   <label class="mobile">联系手机号<input id="mobile" autocomplete="off" type="tel" maxlength="11" value="${sampleMobile}" placeholder="11 位示例手机号"></label>
+   <p class="subtle">示例号码可以直接使用，无需填写真实个人信息。</p><div class="notice" id="advice"></div>
+   <div class="form-line amount"><span>模拟总价</span><b class="price" id="total-price"></b></div><p class="form-error" role="alert"></p><button type="submit" class="wide primary" id="submit-order"></button></form>`,
+  );
+  $("#book-qty").oninput = revise;
+  $("#order-form").onsubmit = submitOrder;
+  revise();
+}
+function revise() {
+  const val = $("#book-qty").value;
+  stepQty = /^\d{1,4}$/.test(val) ? Number(val) : 0;
+  const invalid = stepQty < 1 || stepQty > selected.capacity;
+  const wait = stepQty > selected.left;
+  $("#total-price").innerHTML = invalid ? "—" : money(stepQty * selected.price);
+  $("#advice").textContent = invalid
+    ? `该区间最多承载 ${selected.capacity} 张，请调整数量。`
+    : wait
+      ? "余票不足，可以沿用本次信息登记候补。退票后按顺序整单兑现。"
+      : "";
+  $("#submit-order").textContent = invalid
+    ? "请调整张数"
+    : wait
+      ? "确认候补"
+      : "确认预订";
+  $("#submit-order").disabled = invalid;
+  $("#dialog-title").textContent = wait && !invalid ? "候补登记" : "预订车票";
+}
+function submitOrder(event) {
+  event.preventDefault();
+  revise();
+  if ($("#submit-order").disabled) return;
+  const r = selected,
+    wait = stepQty > r.left,
+    phone = $("#mobile").value;
+  if (!/^\d{11}$/.test(phone)) {
+    $(".form-error").textContent = "请填写 11 位数字组成的手机号。";
+    $("#mobile").focus();
+    return;
+  }
+  try {
+    const item = rail.buy(query.date, r.t, r.a, r.b, stepQty, phone, wait);
+    save();
+    showResults();
+    const msg = wait
+      ? "登记成功后自动排队，只有整笔余票足够时才会转单。"
+      : "已扣减所选区间的余票，本次模拟不会产生真实费用。";
+    success(
+      wait ? "候补登记成功" : "预订成功",
+      `${asRecord(item, wait)}<br>${item.trip.number}　${query.from} → ${query.to}　${stepQty} 张<br>${msg}`,
+      wait ? "waiting" : "orders",
+      wait ? "查看候补" : "查看订单",
+    );
+  } catch (error) {
+    $(".form-error").textContent = error.message;
+  }
+}
+function success(title, message, target, btn) {
+  dialog(
+    "办理结果",
+    `<div class="result"><div class="success-mark">${icon("check", 32)}</div><h2>${title}</h2><p>${message}</p></div><div class="btns"><button class="outline" data-action="close">完成</button><button class="primary" data-action="${target}">${btn}</button></div>`,
+  );
+}
+function releasePrompt(id) {
+  const wait = screenName() === "waiting",
+    item = (wait ? rail.waits : rail.orders)[id - 1];
+  actionTarget = { id, wait };
+  dialog(
+    wait ? "确认取消候补？" : "确认办理退票？",
+    `${stub(item.trip, item.date)}<div class="form-line"><span>${mask(item.phone)}</span><strong>${item.qty} 张</strong></div><p class="subtle">${wait ? "取消后将失去当前排队位置。" : "本次整单退票，将归还对应区间的余票。"}系统会立即尝试为队首乘客订票。</p><div class="btns"><button class="outline" data-action="close">返回</button><button class="primary" data-action="confirm-release">${wait ? "确认取消候补" : "确认退票"}</button></div>`,
+  );
+}
+function releaseItem() {
+  const { id, wait } = actionTarget;
+  const result = rail.release(id, wait);
+  const item = (wait ? rail.waits : rail.orders)[id - 1];
+  const count = rail.waits.filter(
+    (w) => w.date === item.date && w.state === "pending",
+  ).length;
+  save();
+  showRecords();
+  success(
+    wait ? "候补已取消" : "退票成功",
+    `本轮已转单 ${result.converted.length} 笔，当日仍有 ${count} 笔候补。<br>${result.error ? "候补暂停：" + result.error : count ? "队首余票不足，后续申请继续等待。" : "当日候补队列已清空。"}`,
+    "waiting",
+    "候补中心",
+  );
+}
+function demo(start) {
+  if (start) {
+    const day = dates[1],
+      session = new RailSession();
+    const tr = findTrips("韶关", "郴州西").find((r) => r.number === "G6154");
+    const buy = (n, qty, wait = false) =>
+      session.buy(day, tr.t, tr.a, tr.b, qty, "1380000000" + n, wait);
+    buy(1, 16);
+    buy(2, 16);
+    buy(3, 32, true);
+    buy(4, 1, true);
+    tour = { day, session, tr, step: 0 };
+  } else if (tour.step < 2) {
+    tour.session.release(++tour.step);
+  }
+  const { session, tr, day, step } = tour;
+  const messages = [
+    "两笔订单各买了 16 张。此时余票为 0，另有两位旅客依次候补 32 张和 1 张。",
+    "刚退回 16 张。队首需要 32 张，所以即使第二位只要 1 张，也不能跳过队首。",
+    "又退回 16 张，队首的 32 张申请自动生成订单。区间余票回到 0，第二位继续等候。",
+  ];
+  dialog(
+    "退票与候补演示",
+    `<div class="demo-route">${routeTitle("韶关", "郴州西")}<b>G6154</b><small>共 32 张</small></div>
+   <div class="rail-steps">${["售罄登记", "第一次退票", "第二次退票"].map((s, i) => `<span class="${step >= i ? "reached" : ""}">${i + 1}　${s}</span>`).join("")}</div>
+   <div class="stats">${[
+     ["区间余票", session.seats(day, tr) + " 张"],
+     ["候补中", session.stats().pending + " 笔"],
+     ["已转单", session.stats().converted + " 笔"],
+     ["转单率", session.stats().rate],
+   ]
+     .map(([l, n]) => `<div><span>${l}</span><strong>${n}</strong></div>`)
+     .join("")}</div>
+   <div class="demo-waits">${session.waits.map((w) => `<div><span>候补 ${w.id}</span><span>尾号 ${w.phone.slice(-4)}</span><b>${w.qty} 张</b><span class="status ${w.state}">${w.orderId ? "已转为订单 " + w.orderId : "等待中"}</span></div>`).join("")}</div>
+   <div class="notice blue">${messages[step]}</div><p class="subtle">独立演示，不影响你的订单与候补。</p><div class="btns"><button class="outline" data-action="${step === 2 ? "close" : "demo"}">${step === 2 ? "完成" : "重新开始"}</button><button class="primary" data-action="${step === 2 ? "demo" : "next"}">${step === 2 ? "再演示一次" : `退回第 ${step + 1} 笔订单 · 16 张`}</button></div>`,
+    "tour",
+  );
+}
+function profile() {
+  dialog(
+    "体验旅客",
+    `<p class="note">当前为本地模拟模式。可使用订单页筛选不同手机号的记录，无需注册或登录。</p><div class="profile-menu">${[
+      ["orders", "ticket", "我的订单"],
+      ["waiting", "clock", "候补中心"],
+      ["help", "info", "使用说明"],
+      ["reset", "reset", "重置本次模拟"],
+    ]
+      .map(
+        ([a, i, l]) =>
+          `<button data-action="${a}">${icon(i)}${l}${icon("right")}</button>`,
+      )
+      .join("")}</div>`,
+  );
+}
+function help() {
+  dialog(
+    "使用说明",
+    `<div class="help"><h3>怎么购票？</h3><p>选择出发地、目的地、乘车日期和张数，点击“查询车票”。点击经停站查看完整线路，预订时可以直接使用示例手机号。</p><h3>怎么体验候补？</h3><p>查广州南到长沙南，用 G6154 买完 2 张票，再登记 1 张候补。到“我的订单”退票，回到“候补中心”查看自动转单结果。也可试试独立演示。</p><h3>这些车票是真的吗？</h3><p>这是一套课程模拟系统，不连接铁路售票平台。10 趟样例车次每日重复，票价按时长估算，不区分席别。每个日期独立计算库存和候补，队首优先。记录仅在本标签页内使用，次日重新打开会重置。</p></div><button class="primary wide" data-action="demo">体验候补演示</button>`,
+  );
+}
+const actions = {
+  picker: openPicker,
+  pick: (b) => {
+    const k = b.closest(".popover").dataset.key;
+    draft[k] = k === "qty" ? +b.dataset.value : b.dataset.value;
+    showFields();
+  },
+  adjust: (b) => {
+    const field = b.closest(".stepper").querySelector("input");
+    field.value = Math.min(
+      9999,
+      Math.max(1, (parseInt(field.value, 10) || 0) + Number(b.dataset.delta)),
+    );
+    if (field.id === "book-qty") revise();
+  },
+  "qty-ok": () => {
+    const v = $("#qty-input").value;
+    if (!/^\d{1,4}$/.test(v) || +v < 1)
+      return toast("张数应为 1 到 9999 的整数");
+    draft.qty = +v;
+    showFields();
+  },
+  swap: () => {
+    [draft.from, draft.to] = [draft.to, draft.from];
+    showFields();
+  },
+  quick: (b) => {
+    [draft.from, draft.to] = popular[+b.dataset.i];
+    showFields();
+    executeSearch();
+  },
+  search: executeSearch,
+  default: () => {
+    draft = { ...query, from: "广州南", to: "长沙南", qty: 2 };
+    showFields();
+    executeSearch();
+  },
+  sort: (b) => {
+    const k = b.dataset.sort;
+    descending = k === sort ? !descending : false;
+    sort = k;
+    showResults();
+  },
+  "show-all": () => {
+    availableOnly = false;
+    showResults();
+  },
+  stops: (b) => {
+    const k = +b.dataset.t;
+    expanded = expanded === k ? -1 : k;
+    showResults();
+  },
+  buy: (b) => booking(+b.dataset.t),
+  close: closeDialog,
+  home: () => go("search"),
+  orders: () => go("orders"),
+  waiting: () => go("waiting"),
+  tab: (b) => {
+    activeTab = b.dataset.tab;
+    showRecords();
+  },
+  clear: () => {
+    activeTab = "all";
+    filter = "";
+    showRecords();
+  },
+  release: (b) => releasePrompt(+b.dataset.id),
+  "confirm-release": releaseItem,
+  related: (b) => {
+    orderToShow = asRecord(rail.orders[+b.dataset.id - 1], false);
+    go("orders");
+  },
+  again: (b) => {
+    const item = (screenName() === "orders" ? rail.orders : rail.waits)[
+      +b.dataset.id - 1
+    ];
+    query = {
+      from: item.trip.from,
+      to: item.trip.to,
+      qty: item.qty,
+      date: item.date,
+    };
+    draft = { ...query };
+    expanded = -1;
+    availableOnly = false;
+    go("search");
+  },
+  demo: () => demo(true),
+  next: () => demo(false),
+  profile,
+  help,
+  reset: () =>
+    dialog(
+      "确认重置模拟数据？",
+      '<p class="note">将清空本标签页的模拟订单与候补，并恢复每个区间的初始余票。</p><div class="btns"><button class="outline" data-action="close">返回</button><button class="primary" data-action="confirm-reset">确认重置</button></div>',
+    ),
+  "confirm-reset": () => {
+    rail = new RailSession();
+    query = { from: "广州南", to: "长沙南", qty: 2, date: dates[1] };
+    draft = { ...query };
+    expanded = -1;
+    sort = "start";
+    availableOnly = descending = false;
+    save();
+    go("search");
+    toast("已恢复初始余票");
+  },
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-action]");
+  if (
+    !e.target.closest(".popover") &&
+    !["picker", "search"].includes(b?.dataset.action)
+  )
+    closePicker();
+  if (b && !b.disabled) actions[b.dataset.action]?.(b);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePicker();
+  if (e.key === "Enter" && !e.isComposing) {
+    if (e.target.id === "station-input") $(".grid-stations button")?.click();
+    if (e.target.id === "qty-input") actions["qty-ok"]();
+  }
+});
+render();
+</script>
+  </body>
+</html>

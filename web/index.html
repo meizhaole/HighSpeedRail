@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>云途高铁 · 车票预订</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231462e8'/%3E%3Cpath d='M7 26h17l9-5L21 12H10l-2 4h13l6 4H9Z' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap bar">
+        <a href="#search" class="brand" aria-label="云途高铁首页"
+          ><svg
+            width="49"
+            height="39"
+            viewBox="0 0 62 46"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              fill="#1767ed"
+              d="M13 4h13c9 0 16 6 23 14L59 29c4 5 2 9-6 9H22L8 45l8-12h34l-4-4H1l5-7h34l-4-4H8l4-6h17c-4-3-9-4-18-4z"
+            />
+            <path d="M3 33h10l-4 5H0z" fill="#42bdfd" /></svg
+          >云途高铁</a
+        >
+        <nav id="nav">
+          <a href="#search">车票预订</a><a href="#orders">我的订单</a
+          ><a href="#waiting">候补中心</a>
+        </nav>
+        <div class="tools">
+          <button class="replay" data-action="demo">
+            <i data-ico="play"></i>候补演示</button
+          ><span class="vertical"></span
+          ><button class="user" data-action="profile">
+            <span class="avatar"><i data-ico="user"></i></span
+            ><span>体验旅客</span><i data-ico="down"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="page">
+      <noscript>请用开启 JavaScript 的浏览器打开本页面。</noscript>
+    </main>
+    <footer class="wrap foot">
+      <div>
+        <i data-ico="shield"></i>本地模拟购票，车次、票价及余票仅供课程演示
+      </div>
+      <button data-action="help">使用说明</button>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="engine.js"></script>
+    <script src="store.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-# C11 正式程序、全组冒烟测试和可选的成员测试。
+# C11 模块测试与网页引擎回归测试。
 # Created on 2026-12-15
 # @author: https://github.com/meizhaole
 cmake_minimum_required(VERSION 3.21)
@@ -10,7 +10,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 function(configure_hsr_target target)
     target_include_directories(${target} PRIVATE
-        include src/train src/order src/waitlist src/ui
+        include src/train src/order src/waitlist
     )
     if(MSVC)
         target_compile_options(${target} PRIVATE /W4 /utf-8)
@@ -20,38 +20,26 @@ function(configure_hsr_target target)
     endif()
 endfunction()
 
-add_executable(high_speed_rail
-    src/main.c src/train/train.c src/order/order.c src/waitlist/waitlist.c src/ui/ui.c
-)
-configure_hsr_target(high_speed_rail)
-
-include(CTest)
 option(HSR_BUILD_MEMBER_TESTS "Build the three member test executables" OFF)
 
+include(CTest)
+
 if(BUILD_TESTING)
-    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/test-work/session-smoke/data")
-    configure_file(data/trains.txt test-work/session-smoke/data/trains.txt COPYONLY)
-    add_test(NAME smoke COMMAND "${CMAKE_COMMAND}"
-        "-DHSR_PROGRAM=$<TARGET_FILE:high_speed_rail>"
-        "-DHSR_SMOKE_DIR=${CMAKE_CURRENT_BINARY_DIR}/test-work/session-smoke"
-        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke.cmake"
-    )
-    set_tests_properties(smoke PROPERTIES TIMEOUT 10)
+    find_program(HSR_NODE_EXECUTABLE NAMES node nodejs)
+    if(HSR_NODE_EXECUTABLE)
+        add_test(NAME test_web COMMAND "${HSR_NODE_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_web.cjs")
+        set_tests_properties(test_web PROPERTIES TIMEOUT 15)
+    endif()
 endif()
 
 if(BUILD_TESTING AND HSR_BUILD_MEMBER_TESTS)
     add_executable(test_train tests/test_train.c src/train/train.c)
     add_executable(test_order tests/test_order.c src/order/order.c tests/mocks/mock_train.c)
     add_executable(test_waitlist
-        tests/test_waitlist.c src/waitlist/waitlist.c src/ui/ui.c
+        tests/test_waitlist.c src/waitlist/waitlist.c
         tests/mocks/mock_train.c tests/mocks/mock_order.c
     )
-
-    # 只在成员测试中编译单区间演示。正式目标始终链接真实的 A、B 文件。
-    add_executable(demo_c tests/demo_c.c src/waitlist/waitlist.c src/ui/ui.c)
-    configure_hsr_target(demo_c)
-    add_test(NAME test_c_fifo COMMAND "${CMAKE_COMMAND}"
-        "-DHSR_PROGRAM=$<TARGET_FILE:demo_c>" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/c_fifo.cmake")
 
     foreach(test_target IN ITEMS test_train test_order test_waitlist)
         configure_hsr_target(${test_target})

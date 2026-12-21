@@ -22,7 +22,7 @@
 | `HSR_INSUFFICIENT_SEATS` | 区间容量可承载申请，当前余票不足 |
 | `HSR_CONFLICT` | 恢复的席位超过某段初始容量，或余票足够时提交候补登记 |
 | `HSR_ALREADY_REFUNDED` | 订单已经办理退票 |
-| `HSR_FILE_ERROR` | 车次文件打不开、读取失败或格式非法，也用于终端输入输出错误 |
+| `HSR_FILE_ERROR` | 车次文件打不开、读取失败或格式非法 |
 | `HSR_NO_MEMORY` | 节点分配失败 |
 | `HSR_LIMIT_REACHED` | 条数或编号达到上限 |
 | `HSR_NOT_IMPLEMENTED` | 开发期占位 |
@@ -44,12 +44,12 @@ G6154|广州南@16:35;韶关@17:25;郴州西@17:58;衡阳东@18:33;长沙南@19:
 ## 4. 订票、查询和退票（B）
 
 - `order_book(store, trains, request, out_id)` 先校验请求和订单上限，再准备节点并调用 A 扣票。扣票失败释放临时节点，席位和订单表保持原样。成功后接入链表、确认编号，通过 `out_id` 返回整数订单号。
-- `order_find` 按号查单。`order_find_by_phone` 返回该号的有效和已退订单，按订单号升序。UI 按手机号退票时先展示可退记录，再确认具体订单号。
+- `order_find` 按号查单。`order_find_by_phone` 返回该号的有效和已退订单，按订单号升序。网页可按手机号筛选订单，用户选中有效订单后确认退票。
 - `order_refund(store, trains, id)` 找到有效订单 → 恢复对应区间席位 → 成功后标记 `refunded`。重复退票直接返回 `HSR_ALREADY_REFUNDED`，恢复失败时订单仍有效。
 
-## 5. 候补与终端（C）
+## 5. 候补与网页交互（C）
 
 - `waitlist_add(queue, trains, request, out_id)` 检查区间、手机号、数量和队列上限。只接受当前余票不足且不超过初始容量的申请，成功时入队并返回编号。
 - `waitlist_find_by_phone` 按队首至队尾返回当前候补。`waitlist_cancel(queue, id)` 按编号摘除节点，队列变空时同时清空头尾。
 - `waitlist_process(queue, trains, orders, processed)` 将 `*processed` 置零，从全局队首调用 `order_book`。成单后立即出队并计数，再处理下一条。缺票时保留队首并返回成功。其他错误时保留队首并向上返回错误，已处理数仍有效。
-- `ui_run(input, output, train_path)` 借用流和路径。业务接通后，它会先读车次，再处理菜单，退出时释放容器。成功退票或成功取消候补后触发处理。分别报告退票或取消结果与候补结果。菜单整行读取，校验选项、数量和手机号，EOF 正常退出。
+- 网页由 `web/rail.c` 导出 `reserve` 和 `release`。`reserve` 校验请求，按操作类型订票或加入候补。`release` 成功退票或取消候补后调用 `waitlist_process`，返回本轮转单笔数。后续转单错误由 `last_error` 单独返回。每个乘车日使用独立的 WebAssembly 实例。
