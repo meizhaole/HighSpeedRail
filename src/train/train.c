@@ -60,7 +60,9 @@ HsrStatus train_load(TrainStore *store, const char *path)
     }
 
     // 循环读取文件中的每一行车次数据
-    while (fgets(line, sizeof(line), fp) != NULL) {
+    TrainNode *tail = store->head;
+    while (fgets(line, sizeof(line), fp) != NULL) 
+    {
         // 1. 去除行末换行符
         size_t len = strlen(line);
 
@@ -157,8 +159,9 @@ HsrStatus train_load(TrainStore *store, const char *path)
             return HSR_NO_MEMORY;
         }
         new_node->data = train;           
-        new_node->next = store->head->next;
-        store->head->next = new_node;   //头插法创建列表
+        new_node->next =NULL;
+        tail->next = new_node;   
+        tail = new_node;     //尾插法创建列表
     }
 
     // 检查文件读取过程中是否发生错误
@@ -201,6 +204,9 @@ void train_destroy(TrainStore *store)
 HsrStatus train_query(const TrainStore *store, const char *origin,const char *destination, int quantity, TrainResults *out)
 {
     // 1. 检查参数是否合法
+    if (strcmp(origin, destination) == 0) {
+        return HSR_INVALID_ARGUMENT;
+    }
     if (!store || !origin || !destination || !out || quantity <= 0) {
         return HSR_INVALID_ARGUMENT;
     }
@@ -319,7 +325,12 @@ HsrStatus train_sort(TrainResults *results, TrainSortKey key)
             for (size_t i = 0; i + 1 < results->count; i++) 
             {
                 // 如果前一个车次出发时间更晚，则交换位置
-                if (results->items[i].departure_minute >results->items[i + 1].departure_minute)
+                int currentTime = results->items[i].departure_minute;
+                int nextTime = results->items[i + 1].departure_minute;
+
+                if (currentTime > nextTime ||
+                    (currentTime == nextTime &&
+                        strcmp(results->items[i].train_id, results->items[i + 1].train_id) > 0))
                 {
                     TrainMatch t = results->items[i];   //用t暂存前一个车次的信息
                     results->items[i] = results->items[i + 1];
@@ -342,7 +353,12 @@ HsrStatus train_sort(TrainResults *results, TrainSortKey key)
             for (size_t i = 0; i + 1 < results->count; i++) 
             {
                 // 如果前一个车次耗时更长，则交换位置
-                if (results->items[i].duration_minutes > results->items[i + 1].duration_minutes) 
+                int currentTime = results->items[i].duration_minutes;
+                int nextTime = results->items[i + 1].duration_minutes;
+
+                if (currentTime > nextTime ||
+                    (currentTime == nextTime &&
+                        strcmp(results->items[i].train_id, results->items[i + 1].train_id) > 0))
                 {
                     TrainMatch t = results->items[i];
                     results->items[i] = results->items[i + 1];
@@ -407,6 +423,9 @@ HsrStatus train_availability(const TrainStore *store,const Trip *trip, SeatAvail
     if (!store || !trip || !out) {
         return HSR_INVALID_ARGUMENT;
     }
+    if (strcmp(trip->origin, trip->destination) == 0) {
+        return HSR_INVALID_ARGUMENT;
+    }
     // 2. 调用 FindTrain 查找指定车次
     TrainNode *p = FindTrain(store, trip->train_id);
     // 3. 如果未找到车次，返回 HSR_NOT_FOUND
@@ -422,8 +441,8 @@ HsrStatus train_availability(const TrainStore *store,const Trip *trip, SeatAvail
         return HSR_NOT_FOUND;
     }
     // 检查站点先后顺序
-    if (start >= end) {
-        return HSR_INVALID_ARGUMENT;
+    if (start > end) {
+        return HSR_NOT_FOUND;
     }
 
     // 6. 初始化剩余票数和初始容量
@@ -465,7 +484,10 @@ HsrStatus train_reserve(TrainStore *store,const Trip *trip, int quantity)
         return status;  
     }
     // 3. 判断余票是否充足
-    if(seat.remaining < quantity) {
+    if (quantity > seat.capacity) {   // 申请张数超过区间的初始容量
+        return HSR_INVALID_ARGUMENT;
+    }
+    if(seat.remaining < quantity) {    //// 初始容量够，但当前余票不够
         return HSR_INSUFFICIENT_SEATS;
     }
     // 4. 调用 FindTrain 查找车次节点
@@ -490,6 +512,9 @@ HsrStatus train_restore(TrainStore *store, const Trip *trip, int quantity)
     if (quantity <= 0 || !store || !trip) {
         return HSR_INVALID_ARGUMENT;
     }
+    if (strcmp(trip->origin, trip->destination) == 0) {
+        return HSR_INVALID_ARGUMENT;
+    }
 
     // 2. 调用 FindTrain 查找指定车次
     TrainNode *p = FindTrain(store, trip->train_id);
@@ -509,8 +534,8 @@ HsrStatus train_restore(TrainStore *store, const Trip *trip, int quantity)
     }
 
     // 6. 检查站点先后顺序是否合法
-    if (start >= end) {
-        return HSR_INVALID_ARGUMENT;
+    if (start > end) {
+        return HSR_NOT_FOUND;
     }
 
     // 7. 检查所有途经区间恢复后的余票是否超过初始容量
