@@ -4,8 +4,9 @@
  * @author: https://github.com/meizhaole
  */
 #include "train.h"
-#include "stdlib.h"
-#include "stdio.h"
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
 
 typedef struct TrainNode {
     Train data;
@@ -31,9 +32,9 @@ HsrStatus train_load(TrainStore *store, const char *path)
     }
     //打开文件
     FILE *fp = fopen(path, "r");
-    if (!fp) {    //打开失败
-        goto load_error;
-    }     
+    if (!fp) {
+        return HSR_FILE_ERROR;    //打开失败
+    }
     //成功打开，就初始化链表
     HsrStatus status = InitLink(store);
     if (status != HSR_OK) {
@@ -388,7 +389,7 @@ static int FindStation(const Train *train, const char *station_name)
         return -1;
     }
     // 2. 遍历当前车次的站点数组
-    for (int i = 0; i < train->stop_count; i++) {
+    for (size_t i = 0; i < train->stop_count; i++) {
         // 3. 如果找到匹配的站名，则返回该下标
         if (strcmp(train->stops[i].name, station_name) == 0) {
             return (int)i;
