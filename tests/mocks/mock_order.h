@@ -14,6 +14,8 @@ typedef struct {
     HsrStatus refund_status;
     Order result;
     size_t book_calls;
+    size_t fail_on_call;   /* 非零时，指定一次转单故障，模拟部分成功。 */
+    HsrStatus failure;
     size_t refund_calls;
     TicketRequest last_request;
     int last_refund_id;

@@ -29,6 +29,7 @@ HsrStatus order_book(OrderStore *store, TrainStore *trains,
     (void)trains;
     ++mock_order.book_calls;
     mock_order.last_request = *request;
+    if (mock_order.book_calls == mock_order.fail_on_call) return mock_order.failure;
     if (mock_order.book_status == HSR_OK) {
         *out_id = mock_order.result.id;
     }

@@ -47,6 +47,12 @@ if(BUILD_TESTING AND HSR_BUILD_MEMBER_TESTS)
         tests/mocks/mock_train.c tests/mocks/mock_order.c
     )
 
+    # 只在成员测试中编译单区间演示。正式目标始终链接真实的 A、B 文件。
+    add_executable(demo_c tests/demo_c.c src/waitlist/waitlist.c src/ui/ui.c)
+    configure_hsr_target(demo_c)
+    add_test(NAME test_c_fifo COMMAND "${CMAKE_COMMAND}"
+        "-DHSR_PROGRAM=$<TARGET_FILE:demo_c>" -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/c_fifo.cmake")
+
     foreach(test_target IN ITEMS test_train test_order test_waitlist)
         configure_hsr_target(${test_target})
         target_include_directories(${test_target} PRIVATE tests/mocks)
