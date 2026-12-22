@@ -2,7 +2,7 @@
 
 这是三人合作的数据结构与算法课设。项目实现车次单链表、分段余票、订单单链表和 FIFO 候补链队列，提供可离线操作的查票、购票、退票和候补演示。
 
-- [全组实验报告](docs/reports/高铁票务管理系统实验报告_v1.md)
+- [全组实验报告](docs/reports/高铁票务管理系统实验报告_v2.md)
 - [答辩稿与逐步操作](docs/高铁票务管理系统答辩_v1.md)
 - [公共接口与数据规范](docs/interface.md)
 
@@ -34,11 +34,11 @@
 
 ```sh
 cmake -S . -B build -DBUILD_TESTING=ON -DHSR_BUILD_MEMBER_TESTS=ON
-cmake --build build --config Debug --target test_order test_waitlist
-ctest --test-dir build -C Debug -R '^(test_order|test_waitlist|test_web)$' --output-on-failure
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure
 python -B -m unittest discover -s web -p test_build.py -v
 ```
 
-需要跑全量 CTest 时，先执行 `cmake --build build --config Debug`，再运行 `ctest --test-dir build -C Debug --output-on-failure`。目前 `test_train` 仍含旧的占位断言，A 的原生验证结果和单独复验方法见 [A 模块报告](docs/reports/A模块报告.md)。
+使用 `ctest --test-dir build -C Debug -R '^test_train$' --output-on-failure` 可单独运行 A 的回归测试。测试覆盖固定样例的加载、查票排序、区间扣减与恢复以及错误文件清理。实测结果见 [A 模块报告](docs/reports/A模块报告.md)。
 
 车次、站序和时刻取自不同日期的公开时刻表快照。数据文件在始发站记录发车时刻，其余各站记录到站时刻。参考 [G6154 时刻表](https://www.gaotie.com.cn/checi/G6154.html)、[G1116 时刻表](https://trains.ctrip.com/TrainSchedule/G1116)和[港铁广深港短途时刻表](https://www.highspeed.mtr.com.hk/res/pdf/short-haul-train-timetable.pdf)。

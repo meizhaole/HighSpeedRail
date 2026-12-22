@@ -5,7 +5,7 @@
 | 文件 | 职责 |
 | --- | --- |
 | [`src/train/train.c`](../../src/train/train.c) | 车次单链表、文件读取、查票、排序、区间余票 |
-| [`tests/test_train.c`](../../tests/test_train.c) | A 模块的独立测试入口，目前仍使用占位断言 |
+| [`tests/test_train.c`](../../tests/test_train.c) | A 模块的独立回归测试入口，直接验证车次和库存接口 |
 | [`data/trains.txt`](../../data/trains.txt) | 项目固定车次样例，提供站序、时刻和各分段的初始容量 |
 
 [train.h](../../src/train/train.h) 声明 `train_load`、`train_destroy`、`train_query`、`train_sort`、`train_availability`、`train_reserve` 和 `train_restore`。库存扣减和恢复发生在会话内存中。
@@ -18,7 +18,7 @@ cmake --build build --target test_train --config Debug
 ctest --test-dir build -C Debug -R '^test_train$' --output-on-failure
 ```
 
-`test_train` 仍断言 `train_load` 返回 `HSR_NOT_IMPLEMENTED`。当前实现加载固定样例后返回 `HSR_OK`，因此运行到这一条断言时失败。测试更新仍待完成。
+通过时 CTest 显示 `1/1`。断言失败时，`--output-on-failure` 会打印文件、行号和断言表达式。
 
 ## 已实现的功能
 
@@ -40,9 +40,11 @@ flowchart TD
 | 用例 | 预期 |
 | --- | --- |
 | 广州南→长沙南查 2 张 | 按出发时刻为 G9606、G6154、G1116、G6020，按时长为 G6154、G9606、G6020、G1116 |
+| 广州南→长沙南改查 3 张 | 仅全程余票为 2 的 G6154 从结果中移除 |
 | 长沙南→广州南查 2 张，另对 G6154 查郴州西→韶关的余票 | 前者仅有 G6153，后者返回 `HSR_NOT_FOUND` |
-| G6154 广州南→郴州西扣 32 张，尝试再扣 1 张，再恢复 32 张 | 区间余票为 32→0→32，再扣失败，郴州西→衡阳东始终为 28 |
-| 初始状态下在 G6154 韶关→郴州西恢复 1 张 | 返回 `HSR_CONFLICT`，该段余票仍为 32 |
+| G6154 广州南→郴州西扣 32 张，尝试再扣 1 张，再恢复 32 张 | 区间余票为 32→0→32，再扣返回 `HSR_INSUFFICIENT_SEATS`，后两段始终为 28、2 |
+| 扣票后尝试向广州南→衡阳东恢复 1 张，或恢复原容量后再恢复 1 张 | 返回 `HSR_CONFLICT`，各段余票保持原值 |
+| 加载第二条车次的分段数不匹配的临时文件 | 返回 `HSR_FILE_ERROR` 并清空已读车次。随后仍能正常加载固定样例 |
 
 文件读取错误与清理行为见 [公共接口规范](../interface.md#3-车次与余票a)。
 
@@ -50,4 +52,4 @@ flowchart TD
 
 当前演示入口为 [离线网页](../../web/yuntu-rail.html)。构建脚本读取同一份固定车次文件，网页通过 `web/store.js` 查询和排序，通过 `web/rail.c` 模拟库存。原生 `train.c` 可通过 C 接口单独验收。详见 [网页构建说明](../../web/README.md)。
 
-A 的流程图、复杂度和运行记录见 [A 模块报告](../reports/A模块报告.md)。仓库的 `test_train` 待替换占位断言后复验。共享头文件和样例改动需全组同意。
+A 的流程图、复杂度和运行记录见 [A 模块报告](../reports/A模块报告.md)。验收使用上述 CTest 命令。共享头文件和样例改动需全组同意。

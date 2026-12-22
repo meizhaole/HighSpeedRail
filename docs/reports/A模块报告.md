@@ -1,6 +1,6 @@
 # A 车票信息系统模块实验报告
 
-> 姓名、学号及提交日期由本人填写。验证环境为 Windows 11 和 MinGW GCC 15.2.0。本报告用于三份模块材料汇总，最终 PDF 正文不少于 1500 字，附程序。
+> 姓名、学号及提交日期由本人填写。原生模块先前在 Windows 11 和 MinGW GCC 15.2.0 环境验证。独立回归本次在 macOS、Apple Clang 21 和 CMake 3.30.2 环境运行。本报告用于三份模块材料汇总，最终 PDF 正文不少于 1500 字，附程序。
 
 ## 1. 系统功能与本人职责
 
@@ -51,57 +51,33 @@ flowchart TD
 
 ## 5. 实验结果与分析
 
-验收使用仓库原有的 10 趟固定车次。下面的结果来自独立的临时验证程序，直接链接 `src/train/train.c`。
+验收使用仓库原有的 10 趟固定车次。`test_train` 直接链接 `src/train/train.c`，读取 CMake 复制到测试目录的样例。
 
 | 验收场景 | 实测 |
 | --- | --- |
 | 广州南到长沙南查 2 张，按出发时刻排序 | G9606、G6154、G1116、G6020 |
 | 同一查询改按运行时长排序 | G6154、G9606、G6020、G1116 |
+| 同一区间改查 3 张 | 全程余票为 2 的 G6154 被滤除，结果剩 3 趟 |
 | 长沙南到广州南查 2 张，对 G6154 查询郴州西到韶关的反向区间 | 查票仅返回 G6153，指定 G6154 的反向区间返回 `HSR_NOT_FOUND` |
 | G6154 广州南到郴州西扣 32 张，再尝试扣 1 张，最后恢复 32 张 | 区间余票为 32 → 0 → 32。再次扣票返回 `HSR_INSUFFICIENT_SEATS`，郴州西到衡阳东始终为 28 张 |
-| 在初始库存上再恢复 1 张 | 返回 `HSR_CONFLICT`，原有余票保持不变 |
+| 向含满库存分段的区间恢复 1 张 | 返回 `HSR_CONFLICT`，原有余票保持不变 |
+| 加载第二条车次的分段数错误的临时文件 | 返回 `HSR_FILE_ERROR`，已读车次被清理。随后成功加载固定样例并销毁车次表 |
 
 G6154 扣减 32 张时，广州南到韶关和韶关到郴州西的分段余票分别从 46、32 变成 14、0。恢复后两段分别回到 46、32，后两段始终保持 28、2。
 
-仓库的 `test_train` 仍是骨架测试。当前第一个失败断言要求 `train_load` 返回 `HSR_NOT_IMPLEMENTED`，而 A 加载固定文件成功时返回 `HSR_OK`。A 原生实测和这一 CTest 结果分别记录。
+修复前，第 21 行仍要求 `train_load` 返回占位状态 `HSR_NOT_IMPLEMENTED`，因此实际加载成功时测试失败。更新业务断言后，A 独立回归通过（1/1）。同次全量 CTest 中 `test_train`、`test_order`、`test_waitlist` 和 `test_web` 全部通过（4/4）。
 
 ## 6. 关键代码与程序附录
 
 - [A 模块源码](../../src/train/train.c)及[公共接口](../../src/train/train.h)
 - [固定车次文件](../../data/trains.txt)和[接口规范](../interface.md)
-- [仓库现有 test_train](../../tests/test_train.c)及 [A 的验收说明](../collaboration/A_车票信息系统.md)
+- [A 模块独立回归 test_train](../../tests/test_train.c)及 [A 的验收说明](../collaboration/A_车票信息系统.md)
 - [离线网页版及构建说明](../../web/README.md)
 
-如需复验报告中的跨段扣还，可将以下内容保存为系统临时目录下的 `a-train-check.c`，从项目根目录编译运行。实验记录中的排序和反向查询也用同样的方式直接调用 A 接口。
+在项目根目录运行以下命令复现 A 模块的独立回归。
 
-```c
-#include <assert.h>
-#include "train.h"
-
-int main(void)
-{
-    TrainStore trains = {0};
-    Trip trip = {"G6154", "广州南", "郴州西"};
-    SeatAvailability seats = {0};
-
-    assert(train_load(&trains, "data/trains.txt") == HSR_OK);
-    assert(train_availability(&trains, &trip, &seats) == HSR_OK);
-    assert(seats.remaining == 32);
-    assert(train_reserve(&trains, &trip, 32) == HSR_OK);
-    assert(train_availability(&trains, &trip, &seats) == HSR_OK);
-    assert(seats.remaining == 0);
-    assert(train_reserve(&trains, &trip, 1) == HSR_INSUFFICIENT_SEATS);
-    assert(train_restore(&trains, &trip, 32) == HSR_OK);
-    assert(train_restore(&trains, &trip, 1) == HSR_CONFLICT);
-    assert(train_availability(&trains, &trip, &seats) == HSR_OK);
-    assert(seats.remaining == 32);
-
-    train_destroy(&trains);
-    return 0;
-}
-```
-
-```powershell
-gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -Isrc/train "$env:TEMP/a-train-check.c" src/train/train.c -o "$env:TEMP/a-train-check.exe"
-& "$env:TEMP/a-train-check.exe"
+```sh
+cmake -S . -B build -DBUILD_TESTING=ON -DHSR_BUILD_MEMBER_TESTS=ON
+cmake --build build --target test_train --config Debug
+ctest --test-dir build -C Debug -R '^test_train$' --output-on-failure
 ```
